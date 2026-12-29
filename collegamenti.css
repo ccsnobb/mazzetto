@@ -1,0 +1,49 @@
+/* Collegamenti */
+#comandi { position: relative; padding: 8px 16px; }
+.riga-timer { display: flex; align-items: center; margin-top: 8px; }
+#timer { min-width: 136px; }
+.icona-volume { margin: 0 10px 0 16px; }
+#volume { flex: 1; min-width: 0; height: 48px; margin: 0; accent-color: var(--primario); }
+/* Carta a tutto schermo */
+#carta { cursor: pointer; }
+.meta { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.parola { min-height: 64px; padding: 0 12px; border-radius: 16px; font-size: 2.5rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+#simbolo {
+  position: relative; z-index: 1; width: 88px; height: 88px; flex: none; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+}
+#simbolo svg { width: 64px; height: 64px; }
+#carta.scelta .parola, #carta.scelta #simbolo { opacity: .6; }
+#carta.scelta [aria-pressed="true"] {
+  opacity: 1; background: rgba(255, 255, 255, .75); box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  animation: pulsa .7s ease-in-out infinite alternate;
+}
+#carta.rossa.scelta [aria-pressed="true"] { background: rgba(0, 0, 0, .4); }
+@keyframes pulsa { to { opacity: .7; transform: scale(1.04); } }
+.azioni { display: flex; align-items: center; padding: 8px; }
+.azioni .bottone { flex: 1; min-width: 0; padding: 6px 4px; }
+.azioni #pesca-due { margin-left: 8px; }
+#indietro { width: 64px; height: 64px; flex: none; }
+#indietro svg { width: 36px; height: 36px; }
+
+/* Telefono in orizzontale: comandi su una riga sola, piu' spazio alle carte. */
+@media (orientation: landscape) and (max-height: 480px) {
+  #comandi { display: flex; align-items: center; }
+  #comandi > .bottone, .riga-timer { flex: 1; margin: 0; min-width: 0; }
+  .riga-timer { margin-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #carta.scelta [aria-pressed="true"] { animation: none; outline: 4px solid currentColor; }
+  .conta::before { animation: none; }
+}
+
+#carta { z-index: 2; }
+#carta .fiore { top: calc(var(--sopra) + 14px); left: calc(var(--sinistra) + 14px); width: 60px; height: 60px; }
+/* Pesca 2 si accende quando il simbolo e' scelto. */
+#pesca-due[aria-disabled="false"] { background: #111111; border-color: #111111; color: #FFFFFF; }
+.rossa #pesca-due[aria-disabled="false"] { background: #FFFFFF; border-color: #FFFFFF; color: #B71C1C; }
+/* Il pulsante del timer si riempie nei 3 secondi. */
+#timer { position: relative; overflow: hidden; }
+.conta::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: currentColor; opacity: .22; transform-origin: left; animation: riempi 3s linear both; }
+@keyframes riempi { from { transform: scaleX(0); } }
+.conta #timer-testo { font-size: min(1.5rem, 34px); line-height: 1; }

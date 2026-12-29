@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Mazzetto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF7E6">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mazzetto">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="collegamenti.css">
+<script src="comune.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pesca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19,11V5.500A2.500,2.500 0 0 0 16.500,3H7.500A2.500,2.500 0 0 0 5,5.500V18.500A2.500,2.500 0 0 0 7.500,21H11"/><path d="M18,14.500V21.500M14.500,18H21.500"/></g></symbol>
+  <symbol id="i-pesca-due" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5,17.500L3.300,8.700A2.300,2.300 0 0 1 5.100,6L6,5.800"/><path d="M20.500,10V5A2.300,2.300 0 0 0 18.200,2.700H11.300A2.300,2.300 0 0 0 9,5V17A2.300,2.300 0 0 0 11.300,19.300H12"/><path d="M18.500,13.500V20.500M15,17H22"/></g></symbol>
+  <symbol id="i-scarta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="13" rx="2"/><path d="M12,5.500V11.500M9.700,9.200L12,11.500L14.300,9.200"/><path d="M3,15V18.500A2.500,2.500 0 0 0 5.500,21H18.500A2.500,2.500 0 0 0 21,18.500V15"/></g></symbol>
+  <symbol id="i-indietro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20,12H4.500M11,5L4,12L11,19"/></g></symbol>
+  <symbol id="i-nuova" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500,12A7.500,7.500 0 1 0 7,6.400L4.500,8.700M4.500,4V8.700H9.200"/></g></symbol>
+  <symbol id="i-annulla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8,4.500L3.500,9L8,13.500M3.500,9H15A5.250,5.250 0 0 1 15,19.500H9"/></g></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.500" r="7.500"/><path d="M12,9.500V13.500L14.500,15.500M9.500,2.500H14.500"/></g></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4,9.500V14.500H7.500L12,18.500V5.500L7.500,9.500Z"/><path d="M15.500,9A4.300,4.300 0 0 1 15.500,15M18,6A8.500,8.500 0 0 1 18,18"/></g></symbol>
+  <symbol id="i-muto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4,9.500V14.500H7.500L12,18.500V5.500L7.500,9.500Z"/><path d="M16,9.500L21,14.500M21,9.500L16,14.500"/></g></symbol>
+  <symbol id="i-giochi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2" fill="currentColor"/></g></symbol>
+  <symbol id="i-collegamenti" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="9" height="7" rx="2"/><rect x="12" y="14" width="9" height="7" rx="2"/><path d="M7.500,10V14A3.500,3.500 0 0 0 11,17.500H12"/></g></symbol>
+  <symbol id="i-indizi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.500" cy="10.500" r="7.500"/><path d="M16,16L21,21M8.500,8.700A2.100,2.100 0 1 1 10.500,11V11.700M10.500,14V14.100"/></g></symbol>
+  <symbol id="i-regole" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.300,9.300A2.800,2.800 0 1 1 12,12.600V13.700M12,16.900V17"/></g></symbol>
+  <symbol id="i-piu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12,5V19M5,12H19"/></g></symbol>
+  <symbol id="i-meno" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5,12H19"/></g></symbol>
+  <symbol id="i-uguale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5,9H19M5,15H19" stroke-width="3.200"/></g></symbol>
+  <symbol id="i-per" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6,6L18,18M18,6L6,18" stroke-width="3.200"/></g></symbol>
+  <symbol id="f-margherita" viewBox="-17 -17 34 34"><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(0.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(30.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(60.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(90.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(120.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(150.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(180.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(210.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(240.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(270.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(300.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFF7E6"  transform="rotate(330.0)"/><circle r="5.4" fill="#7A3E12"/></symbol>
+  <symbol id="f-papavero" viewBox="-17 -17 34 34"><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#FFF7E6" stroke="#B71C1C" stroke-width="1.2" transform="rotate(45.0)"/><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#FFF7E6" stroke="#B71C1C" stroke-width="1.2" transform="rotate(135.0)"/><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#FFF7E6" stroke="#B71C1C" stroke-width="1.2" transform="rotate(225.0)"/><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#FFF7E6" stroke="#B71C1C" stroke-width="1.2" transform="rotate(315.0)"/><circle r="4" fill="#1D2B2A"/></symbol>
+  <symbol id="f-nontiscordardime" viewBox="-17 -17 34 34"><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#FFF7E6"  transform="rotate(0.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#FFF7E6"  transform="rotate(72.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#FFF7E6"  transform="rotate(144.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#FFF7E6"  transform="rotate(216.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#FFF7E6"  transform="rotate(288.0)"/><circle r="4.2" fill="#1C3550"/></symbol>
+  <symbol id="logo" viewBox="6 4 88 92"><rect x="24" y="12" width="52" height="76" rx="8" fill="#D9A400" transform="rotate(9 50 50)"/><rect x="24" y="12" width="52" height="76" rx="8" fill="#FFF7E6"/><g transform="translate(50 50) scale(.8) translate(-50 -54)"><g stroke="#2F7D4F" stroke-width="3" stroke-linecap="round"><path d="M50,74L42,92M50,74L50,94M50,74L58,92"/></g><path transform="translate(34 56) rotate(-40) scale(0.7)" d="M0,0C-8,-7 -7,-17 0,-24C7,-17 8,-7 0,0Z" fill="#2F7D4F"/><path transform="translate(66 56) rotate(40) scale(0.7)" d="M0,0C-8,-7 -7,-17 0,-24C7,-17 8,-7 0,0Z" fill="#2F7D4F"/><g transform="translate(35 41) scale(1)"><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(0.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(30.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(60.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(90.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(120.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(150.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(180.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(210.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(240.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(270.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(300.0)"/><ellipse cx="0" cy="-9.5" rx="2.9" ry="5.6" fill="#FFC928"  transform="rotate(330.0)"/><circle r="5.4" fill="#7A3E12"/></g><g transform="translate(65 41) scale(1.04)"><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#7CCBF5"  transform="rotate(0.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#7CCBF5"  transform="rotate(72.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#7CCBF5"  transform="rotate(144.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#7CCBF5"  transform="rotate(216.0)"/><ellipse cx="0" cy="-7.8" rx="6.3" ry="6.6" fill="#7CCBF5"  transform="rotate(288.0)"/><circle r="4.2" fill="#FFF7E6"/><circle r="2.3" fill="#FFC928"/></g><g transform="translate(50 26) scale(1.06)"><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#D93A34" stroke="#A51F1F" stroke-width="1" transform="rotate(45.0)"/><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#D93A34" stroke="#A51F1F" stroke-width="1" transform="rotate(135.0)"/><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#D93A34" stroke="#A51F1F" stroke-width="1" transform="rotate(225.0)"/><ellipse cx="0" cy="-6.6" rx="8.2" ry="7.6" fill="#D93A34" stroke="#A51F1F" stroke-width="1" transform="rotate(315.0)"/><circle r="4" fill="#1D2B2A"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(0)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(45)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(90)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(135)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(180)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(225)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(270)"/><circle cx="0" cy="-6.6" r="1" fill="#1D2B2A" transform="rotate(315)"/></g><path d="M27,52L50,62L73,52L56,78H44Z" fill="#1C3550"/><g transform="translate(50 78)" fill="#D93A34"><path d="M0,0C-5,-7 -13,-7 -12,0C-13,7 -5,6 0,0Z"/><path d="M0,0C5,-7 13,-7 12,0C13,7 5,6 0,0Z"/><path d="M-1,1L-7,12L-3,11L1,2ZM1,1L7,12L3,11L-1,2Z"/><circle r="3"/></g></g></symbol>
+</svg>
+
+<main id="giochi" class="schermo">
+  <div class="centro">
+    <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+    <h1 class="titolo" tabindex="-1">Mazzetto</h1>
+    <p id="errore" role="alert"></p>
+    <div class="scaffale">
+      <button id="apri-collegamenti" class="gioco azzurra"><svg aria-hidden="true"><use href="#i-collegamenti"/></svg><span><b>Collegamenti</b> Dite la stessa parola</span></button>
+      <button id="apri-indizi" class="gioco gialla"><svg aria-hidden="true"><use href="#i-indizi"/></svg><span><b>Indizi</b> In arrivo</span></button>
+    </div>
+    <noscript>Per giocare serve JavaScript.</noscript>
+  </div>
+</main>
+
+<main id="indizi" class="schermo" hidden>
+  <header>
+    <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi"><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Indizi</h1>
+  </header>
+  <div class="centro attesa">
+    <svg aria-hidden="true"><use href="#i-indizi"/></svg>
+    <p>Questo gioco è in preparazione.</p>
+  </div>
+</main>
+
+<main id="home" class="schermo" hidden>
+  <header>
+    <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi"><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
+    <h1 id="conteggio" class="titolo" tabindex="-1" aria-live="polite"></h1>
+    <button id="regole-home" class="tasto-icona a-destra" aria-label="Come si gioca"><svg aria-hidden="true"><use href="#i-regole"/></svg></button>
+    <button id="nuova" class="bottone testo"><svg aria-hidden="true"><use href="#i-nuova"/></svg><span>Nuova<span class="lungo"> partita</span></span></button>
+  </header>
+  <div id="scorri">
+    <ul id="elenco" role="list"></ul>
+    <p id="vuoto" hidden>Non hai più carte. Se hai indovinato, hai vinto!</p>
+  </div>
+  <div id="comandi" class="barra">
+    <div id="avviso"><span id="avviso-testo" role="status"></span><button id="annulla" hidden><svg aria-hidden="true"><use href="#i-annulla"/></svg>Annulla</button></div>
+    <button id="pesca" class="bottone pieno"><svg aria-hidden="true"><use href="#i-pesca"/></svg><span>Pesca una carta</span></button>
+    <div class="riga-timer">
+      <button id="timer" class="bottone contorno"><svg aria-hidden="true"><use href="#i-timer"/></svg><span id="timer-testo">Timer</span></button>
+      <svg class="icona-volume" aria-hidden="true"><use id="icona-volume" href="#i-volume"/></svg>
+      <input id="volume" type="range" min="0" max="100" step="5" value="70" aria-label="Volume dei bip">
+    </div>
+  </div>
+</main>
+
+<main id="regole" class="schermo" hidden>
+  <header>
+    <h1 class="titolo" tabindex="-1">Come si gioca</h1>
+    <button id="chiudi-regole" class="bottone testo"><svg aria-hidden="true"><use href="#i-indietro"/></svg><span>Torna</span></button>
+  </header>
+  <div class="pagina">
+    <p class="scopo"><b>Trovate la stessa parola, senza mettervi d'accordo.</b> Vince chi resta senza carte.</p>
+
+    <h2>1. Si comincia</h2>
+    <p>Ognuno usa il suo telefono e pesca <b>5 carte</b>. Su ogni carta ci sono due parole.</p>
+
+    <h2>2. Due giocatori, due parole</h2>
+    <p>Chi è di turno sceglie una carta e tocca <b>una parola</b>. Un altro giocatore risponde con una sua carta e una sua parola.</p>
+    <div class="disegno" role="img" aria-label="Esempio: Anna sceglie onda, Bruno sceglie sabbia"><div class="chi"><div class="mini azzurra"><svg class="fiore"><use href="#f-nontiscordardime"/></svg><span class="scelto">onda</span><i class="mezzo"><i class="linea"></i><i class="linea fine"></i></i><span>scarpa</span></div>Anna</div><div class="chi"><div class="mini azzurra"><svg class="fiore"><use href="#f-nontiscordardime"/></svg><span>torre</span><i class="mezzo"><i class="linea"></i><i class="linea fine"></i></i><span class="scelto">sabbia</span></div>Bruno</div></div>
+
+    <h2>3. Tre bip per pensare</h2>
+    <p>Si avvia il <b>timer</b>. Al terzo bip Anna e Bruno dicono, <b>insieme</b>, una parola che collega le due scelte.</p>
+    <div class="disegno" role="img" aria-label="Dopo i tre bip Anna e Bruno dicono tutti e due: mare"><b class="bip">3</b><b class="bip">2</b><b class="bip">1</b><div class="chi"><b class="fumetto ">mare!</b>Anna</div><div class="chi"><b class="fumetto ">mare!</b>Bruno</div></div>
+
+    <h2>4. Com'è andata?</h2>
+    <div class="esito bene"><h3>Stessa parola</h3><div class="disegno" role="img" aria-label="mare e mare"><b class='fumetto'>mare!</b><b class='fumetto'>mare!</b></div><p>Bravi! Tutti e due hanno una carta in meno.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-scarta"/></svg>Scarta</b></p></div>
+    <div class="esito male"><h3>Parole diverse</h3><div class="disegno" role="img" aria-label="mare e castello"><b class='fumetto'>mare!</b><b class='fumetto no'>castello!</b></div><p>Tutti e due cambiano la carta: il numero resta uguale.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-scarta"/></svg>Scarta</b> poi <b class="gesto"><svg aria-hidden="true"><use href="#i-pesca"/></svg>Pesca una carta</b></p></div>
+
+    <h2>5. Gli altri scommettono</h2>
+    <p>Da 3 giocatori in su. Chi non ha giocato una delle due parole può mettere una carta <b>rossa</b> o <b>gialla</b> e toccare il <b>simbolo</b>, prima che parta il timer.</p>
+
+    <div class="disegno" role="img" aria-label="Carla gioca una carta rossa e sceglie il simbolo ics"><div class="chi"><div class="mini rossa"><svg class="fiore"><use href="#f-papavero"/></svg><span>neve</span><i class="mezzo"><i class="linea"></i><svg class="scelto"><use href="#i-per"/></svg><i class="linea fine"></i></i><span>gatto</span></div>Carla</div></div>
+    <h3 class="scommessa">Rossa ×: «Diranno parole diverse»</h3>
+    <div class="esito bene"><h3>Parole diverse: indovinato</h3><p>Carla ha una carta in meno.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-scarta"/></svg>Scarta</b></p></div>
+    <div class="esito male"><h3>Stessa parola: sbagliato</h3><p>Carla scarta la rossa e pesca due carte.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-pesca-due"/></svg>Pesca 2</b></p></div>
+
+    <div class="disegno" role="img" aria-label="Dino gioca una carta gialla e sceglie il simbolo uguale"><div class="chi"><div class="mini gialla"><svg class="fiore"><use href="#f-margherita"/></svg><span>luna</span><i class="mezzo"><i class="linea"></i><svg class="scelto"><use href="#i-uguale"/></svg><i class="linea fine"></i></i><span>pane</span></div>Dino</div></div>
+    <h3 class="scommessa">Gialla =: «Diranno la stessa, e la so anch'io»</h3>
+    <p>Al terzo bip anche Dino dice la sua parola, insieme ad Anna e Bruno.</p>
+    <div class="esito bene"><h3>Tre parole uguali</h3><div class="disegno" role="img" aria-label="mare, mare e mare"><b class='fumetto'>mare!</b><b class='fumetto'>mare!</b><b class='fumetto'>mare!</b></div><p>Tutti e tre hanno una carta in meno.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-scarta"/></svg>Scarta</b></p></div>
+    <div class="esito male"><h3>Solo la gialla è diversa</h3><div class="disegno" role="img" aria-label="mare, mare, spiaggia"><b class="fumetto">mare!</b><b class="fumetto">mare!</b><b class="fumetto no">spiaggia!</b></div><p>Anna e Bruno hanno indovinato: una carta in meno.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-scarta"/></svg>Scarta</b></p><p>Dino scarta la gialla e pesca due carte.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-pesca-due"/></svg>Pesca 2</b></p></div>
+    <div class="esito male"><h3>Anna e Bruno dicono parole diverse</h3><div class="disegno" role="img" aria-label="mare, castello, mare"><b class="fumetto">mare!</b><b class="fumetto no">castello!</b><b class="fumetto">mare!</b></div><p>Anna e Bruno cambiano la carta.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-scarta"/></svg>Scarta</b> poi <b class="gesto"><svg aria-hidden="true"><use href="#i-pesca"/></svg>Pesca una carta</b></p><p>Dino scarta la gialla e pesca due carte.</p><p><b class="gesto"><svg aria-hidden="true"><use href="#i-pesca-due"/></svg>Pesca 2</b></p></div>
+
+    <h2>6. Chi vince</h2>
+    <p>Chi finisce le carte <b>vince insieme</b> al giocatore con cui ha giocato l'ultima.</p>
+    <button id="regole-capito" class="bottone pieno">Ho capito</button>
+  </div>
+</main>
+
+<!-- Toccare fuori dalle parole riporta a tutte le carte; VoiceOver usa la freccia. -->
+<main id="carta" class="schermo" hidden>
+  <h1 id="carta-nome" class="solo-voce" tabindex="-1"></h1>
+  <svg class="fiore" aria-hidden="true"><use href="#f-margherita"/></svg>
+  <div id="meta-sopra" class="meta"><button id="parola-sopra" class="parola" aria-pressed="false"></button></div>
+  <div class="mezzo">
+    <i class="linea"></i>
+    <button id="simbolo" aria-pressed="false"><svg aria-hidden="true"><use href="#i-uguale"/></svg></button>
+    <i class="linea fine"></i>
+  </div>
+  <div class="meta"><button id="parola-sotto" class="parola" aria-pressed="false"></button></div>
+  <div class="azioni barra">
+    <button id="indietro" aria-label="Torna a tutte le carte"><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
+    <button id="scarta" class="bottone contorno"><svg aria-hidden="true"><use href="#i-scarta"/></svg><span>Scarta</span></button>
+    <button id="pesca-due" class="bottone contorno" aria-disabled="true"><svg aria-hidden="true"><use href="#i-pesca-due"/></svg><span>Pesca 2</span></button>
+  </div>
+</main>
+<script src="collegamenti.js"></script>
+<script src="giochi.js"></script>
+</body>
+</html>
