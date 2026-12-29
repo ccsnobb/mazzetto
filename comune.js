@@ -178,7 +178,7 @@ function lampo() {
 let voglioAcceso = false;
 let blocco = null;
 /** Schermate in cui lo schermo non si spegne. */
-const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno'];
+const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno', 'passa'];
 let spegni = 0;
 
 function tieniAcceso(acceso) {
@@ -286,7 +286,9 @@ function riempi(p) {
 
 // --- Occhio: una parola segreta si rivede solo finche' si tiene premuto ---
 
-function preparaOcchio(bottone, pannello, parola) {
+/** opzioni: ritardo prima di mostrare, misura(testo) del carattere, breve() per un tocco troppo corto. */
+function preparaOcchio(bottone, pannello, parola, opzioni) {
+  const o = Object.assign({ ritardo: 700, misura: riempi, breve: null }, opzioni);
   const testo = pannello.firstElementChild;
   let attesa = 0;
   const chiudi = () => {
@@ -303,14 +305,15 @@ function preparaOcchio(bottone, pannello, parola) {
       el('nuvola').hidden = true;
       testo.textContent = parola();
       pannello.hidden = false;
-      riempi(testo);
-    }, 700);
+      o.misura(testo);
+    }, o.ritardo);
   };
   const lascia = () => {
     const breve = attesa;
     if (!breve && pannello.hidden) return;
     chiudi();
     if (!breve) return;
+    if (o.breve) { o.breve(); return; }
     mostraNuvola(bottone);
     setTimeout(() => { if (!pressione) el('nuvola').hidden = true; }, 2200);
   };

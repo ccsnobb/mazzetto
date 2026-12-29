@@ -143,6 +143,11 @@ header { display: flex; align-items: center; padding: 6px 10px; }
 .legenda svg { width: 38px; height: 38px; margin-right: 16px; }
 .legenda b { display: block; }
 
+/* Schermi piccoli: tutti i giochi visibili senza scorrere */
+@media (orientation: portrait) and (max-height: 600px) {
+  .banco { padding: 8px 24px 16px; }
+  .ventaglio { width: 104px; margin: 4px 0; }
+}
 @media (orientation: landscape) and (max-height: 480px) {
   .banco { max-width: 760px; padding: 8px 24px 16px; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 32px; align-items: center; }
   .insegna .titolo { font-size: min(3.4rem, 9vw); }

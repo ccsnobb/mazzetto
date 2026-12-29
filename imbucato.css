@@ -1,0 +1,33 @@
+/* L'imbucato */
+.lilla .fiore { color: #E2D6F2; }
+#tavolo-imbucato, #tavolo-passa, #tavolo-via { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 6px 16px 16px; width: 100%; max-width: 640px; margin: 0 auto; }
+#imbucato .barra { padding: 0; }
+.siete { flex: none; display: flex; align-items: center; justify-content: center; margin: 0 0 14px; font-size: min(1.25rem, 32px); font-weight: 700; }
+.siete p { margin: 0; min-width: 5.5em; text-align: center; line-height: 1.1; }
+#quanti-siete { display: block; font-size: 56px; font-variant-numeric: tabular-nums; }
+.siete .tasto { flex: none; width: 68px; font-size: 44px; line-height: 1; }
+#distribuisci > svg:not(.fiore) { width: 84px; height: 84px; }
+#distribuisci .fiore, #mia-carta .fiore { width: 620px; height: 620px; }
+
+/* La carta di chi ha il telefono in mano */
+#mia-carta { touch-action: none; }
+#mia-carta:active { transform: none; }
+.invito { display: flex; flex-direction: column; align-items: center; }
+.invito svg { width: 72px; height: 72px; margin-bottom: 6px; }
+#parola-mia { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: #CDBAE6; }
+#parola-mia span { display: block; width: 100%; text-align: center; white-space: pre; line-height: 1.2; }
+#parola-mia span::first-line { font-size: .5em; }
+#passa-avanti, #altra-parola { flex: none; margin-top: 14px; font-size: min(1.4rem, 36px); font-weight: 700; }
+
+/* Tutti hanno letto: via il telefono */
+.via { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: min(1.25rem, 32px); }
+.via h1 { font-size: min(2rem, 48px); line-height: 1.2; }
+.via p { margin: 14px 0 0; }
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #tavolo-imbucato { flex-direction: row; align-items: stretch; max-width: none; }
+  .siete { margin: 0 14px 0 0; }
+  #distribuisci > svg:not(.fiore) { width: 60px; height: 60px; }
+  #mia-carta { min-height: 90px; }
+  .invito svg { width: 48px; height: 48px; }
+}
