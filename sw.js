@@ -1,6 +1,8 @@
 // A ogni pubblicazione cambiare il numero: cosi' i telefoni scaricano la versione nuova.
-const VERSIONE = 'mazzetto-3';
-const FILE = ['./', 'index.html', 'tema.css', 'collegamenti.css', 'comune.js', 'collegamenti.js', 'giochi.js', 'parole.txt', 'manifest.webmanifest',
+const VERSIONE = 'mazzetto-4';
+const FILE = ['./', 'index.html', 'tema.css', 'collegamenti.css', 'comune.js', 'collegamenti.js', 'giochi.js', 'parole.txt',
+  'caratteri/atkinson-hyperlegible-latin-400-normal.woff2', 'caratteri/atkinson-hyperlegible-latin-700-normal.woff2',
+  'caratteri/zilla-slab-latin-700-normal.woff2', 'caratteri/molle-latin-400-italic.woff2', 'manifest.webmanifest',
   'apple-touch-icon.png', 'icona-192.png', 'icona-512.png'];
 
 self.addEventListener('install', e => {

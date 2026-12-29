@@ -10,7 +10,6 @@ const NOMI = {
   gialla: 'Carta gialla con uguale',
   rossa: 'Carta rossa con ics'
 };
-const FIORI = { azzurra: 'nontiscordardime', gialla: 'margherita', rossa: 'papavero' };
 const SIMBOLI = { gialla: 'uguale', rossa: 'per' };
 
 let mazzo = [];
@@ -62,33 +61,38 @@ function scartaCarta(carta) {
   scarti.push(carta);
 }
 
-function riprendiCarta(carta) {
-  if (mano.indexOf(carta) >= 0) return;
-  const da = scarti.indexOf(carta) >= 0 ? scarti : mazzo;
-  da.splice(da.indexOf(carta), 1);
-  mano.push(carta);
-  mano.sort((a, b) => a.ordine - b.ordine);
+/** Copia della partita com'e' adesso, per poter annullare qualunque mossa. */
+function fotografa() {
+  return { mazzo: mazzo.slice(), mano: mano.map(c => [c, c.ordine]), scarti: scarti.slice(), ordine };
+}
+
+function ripristina(f) {
+  mazzo = f.mazzo;
+  scarti = f.scarti;
+  mano = f.mano.map(([c, o]) => { c.ordine = o; return c; });
+  ordine = vistaFino = f.ordine;
+  tornaHome();
 }
 
 // --- Schermate ---
 
 alCambio.push(nome => {
   if (animCarta) { animCarta.cancel(); animCarta = null; }
-  if (nome !== 'home') fermaTimer();
+  fermaTimer();
+  chiudiVolume();
+  tieniAcceso(nome === 'home' || nome === 'carta');
 });
 
 function disegnaMano() {
   el('conteggio').textContent = mano.length + (mano.length === 1 ? ' carta' : ' carte');
-  el('vuoto').hidden = mano.length > 0;
   el('elenco').textContent = '';
   let nuove = 0;
   mano.forEach(carta => {
     const voce = document.createElement('li');
     const b = document.createElement('button');
     b.className = 'piccola ' + carta.tipo;
-    b.innerHTML = '<b class="solo-voce">' + NOMI[carta.tipo] + ': </b><span></span><i class="mezzo"><i class="linea"></i>' +
-      (SIMBOLI[carta.tipo] ? icona('i-' + SIMBOLI[carta.tipo]) : '') + '<i class="linea fine"></i></i><span></span>' +
-      icona('f-' + FIORI[carta.tipo], 'fiore');
+    b.innerHTML = icona('p-' + carta.tipo, 'fiore') + '<b class="solo-voce">' + NOMI[carta.tipo] + ': </b><span></span>' +
+      (SIMBOLI[carta.tipo] ? '<i class="cuore">' + icona('i-' + SIMBOLI[carta.tipo]) + '</i>' : '<i class="cuore muto"></i>') + '<span></span>';
     const meta = b.querySelectorAll('span');
     meta[0].textContent = carta.sopra;
     meta[1].textContent = carta.sotto;
@@ -108,7 +112,7 @@ function disegnaMano() {
 /** Ritaglio che fa coincidere la carta grande con quella piccola. */
 function ritaglio(b) {
   const r = b.getBoundingClientRect();
-  return 'inset(' + [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left].map(v => v + 'px').join(' ') + ' round 16px)';
+  return 'inset(' + [r.top, innerWidth - r.right, innerHeight - r.bottom, r.left].map(v => v + 'px').join(' ') + ' round 26px 8px 26px 8px)';
 }
 
 /** [carta] e' quella da ritrovare nella home; con [scartata] la carta grande cade via. */
@@ -128,7 +132,7 @@ function tornaHome(carta, scartata) {
   grande.classList.add('esce');
   animCarta = anima(grande, scartata
     ? [{ transform: 'none', opacity: 1 }, { transform: 'translateY(70%) rotate(9deg) scale(.6)', opacity: 0 }]
-    : [{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: ritaglio(piccola) }],
+    : [{ clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)' }, { clipPath: ritaglio(piccola) }],
   { duration: scartata ? 300 : 220, easing: 'ease-in' });
   const fine = () => { grande.hidden = true; grande.classList.remove('esce'); animCarta = null; };
   if (animCarta) animCarta.onfinish = fine; else fine();
@@ -140,14 +144,6 @@ function scorriInFondo() {
   else s.scrollTo({ top: s.scrollHeight, behavior: 'smooth' });
 }
 
-function pesca(numero) {
-  const pescate = pescaCarte(numero);
-  disegnaMano();
-  scorriInFondo();
-  vibra();
-  if (pescate < numero) avviso('Il mazzo è finito');
-}
-
 function apri(carta, piccola) {
   const da = ritaglio(piccola);
   scorrimento = el('scorri').scrollTop;
@@ -156,19 +152,22 @@ function apri(carta, piccola) {
   el('carta-nome').textContent = NOMI[carta.tipo];
   el('parola-sopra').textContent = carta.sopra;
   el('parola-sotto').textContent = carta.sotto;
-  el('carta').querySelector('.fiore use').setAttribute('href', '#f-' + FIORI[carta.tipo]);
+  el('faccia').querySelector('.fiore use').setAttribute('href', '#p-' + carta.tipo);
+  el('faccia').classList.remove('girata');
   const simbolo = SIMBOLI[carta.tipo];
-  el('simbolo').hidden = !simbolo;
+  el('simbolo').classList.toggle('muto', !simbolo);
+  el('simbolo').disabled = !simbolo;
+  el('simbolo').setAttribute('aria-hidden', String(!simbolo));
   if (simbolo) {
     el('simbolo').setAttribute('aria-label', carta.tipo === 'gialla' ? 'Uguale' : 'Ics');
     el('simbolo').querySelector('use').setAttribute('href', '#i-' + simbolo);
   }
   deseleziona();
-  mostra('carta', el('carta'));
+  mostra('carta');
   adattaCarta();
   el('carta-nome').focus();
   // La carta si allarga dal suo posto; la home resta sotto finche' non ha finito.
-  animCarta = anima(el('carta'), [{ clipPath: da }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
+  animCarta = anima(el('carta'), [{ clipPath: da }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)' }],
     { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
   if (animCarta) {
     el('home').hidden = false;
@@ -253,7 +252,7 @@ function programmaBip(contesto, destinazione, partenza) {
 
 function avviaTimer() {
   fermaTimer();
-  if (Number(el('volume').value) === 0) avviso('Il volume è a zero: i bip non si sentono');
+  if (Number(el('volume').value) === 0) avviso('Il volume è a zero: guarda i numeri');
   const giro = giroTimer;
   // Contesto creato e sbloccato dentro al tocco: iOS altrimenti non fa sentire nulla.
   try {
@@ -270,11 +269,13 @@ function avviaTimer() {
     uscita.gain.value = guadagno();
     uscita.connect(audio.destination);
     programmaBip(audio, uscita, audio.currentTime);
-    el('timer').classList.add('conta');
+    const vista = aperta ? el('simbolo') : el('timer');
+    vista.classList.add('conta');
     for (let s = 0; s < SECONDI_TIMER; s++) {
-      attese.push(setTimeout(() => { el('timer-testo').textContent = SECONDI_TIMER - s; }, s * 1000));
+      attese.push(setTimeout(() => { vista.querySelector('.numero').textContent = SECONDI_TIMER - s; }, s * 1000));
+      attese.push(setTimeout(vibraForte, (s + 1) * 1000));
     }
-    attese.push(setTimeout(() => { el('timer-testo').textContent = 'Timer'; el('timer').classList.remove('conta'); }, SECONDI_TIMER * 1000));
+    attese.push(setTimeout(() => { vista.classList.remove('conta'); lampo(); }, SECONDI_TIMER * 1000));
   };
   if (audio.state === 'running') parti();
   else audio.resume().then(parti, () => avviso('Audio non disponibile'));
@@ -287,7 +288,7 @@ function fermaTimer() {
   if (uscita) uscita.disconnect();
   uscita = null;
   el('timer').classList.remove('conta');
-  el('timer-testo').textContent = 'Timer';
+  el('simbolo').classList.remove('conta');
 }
 
 // --- Comandi ---
@@ -295,8 +296,22 @@ function fermaTimer() {
 // aria-disabled e non disabled: VoiceOver lo legge e il tocco non arriva alla carta sotto.
 const spento = id => el(id).getAttribute('aria-disabled') === 'true';
 
+/** Fa una mossa, torna al tavolo e lascia qualche secondo per annullarla. */
+function mossa(testo, scarta, quante) {
+  const prima = fotografa();
+  const carta = aperta;
+  // Prima si pesca e poi si scarta: la stessa carta non puo' tornare subito in mano.
+  const pescate = pescaCarte(quante);
+  if (scarta) scartaCarta(carta);
+  vibra();
+  if (!mano.length) { finale(prima); return; }
+  if (scarta) tornaHome(null, true); else disegnaMano();
+  if (pescate) scorriInFondo();
+  avviso(pescate < quante ? 'Il mazzo è finito' : testo, () => ripristina(prima));
+}
+
 function nuovaPartita() {
-  const prima = { mazzo, mano, scarti, ordine };
+  const prima = mano.length ? fotografa() : null;
   mazzo = generaMazzo(parole);
   mano = [];
   scarti = [];
@@ -304,14 +319,31 @@ function nuovaPartita() {
   pescaCarte(CARTE_INIZIALI);
   vibra();
   tornaHome();
-  if (!prima.mano.length) return;
-  avviso('Nuova partita', () => {
-    mazzo = prima.mazzo;
-    mano = prima.mano;
-    scarti = prima.scarti;
-    ordine = vistaFino = prima.ordine;
-    tornaHome();
-  });
+  if (prima) avviso('Nuova partita', () => ripristina(prima));
+}
+
+/** Carte finite: piovono i fiori delle carte. */
+function finale(prima) {
+  aperta = null;
+  deseleziona();
+  mostra('finale');
+  el('annulla-finale').onclick = () => ripristina(prima);
+  const festa = document.querySelector('.festa');
+  festa.textContent = '';
+  const tipi = [['azzurra', '#A6D4EC'], ['gialla', '#F8D873'], ['rossa', '#EE8F87']];
+  for (let i = 0; i < 18; i++) {
+    const t = tipi[i % 3];
+    festa.insertAdjacentHTML('beforeend', icona('p-' + t[0]));
+    const f = festa.lastChild;
+    const lato = 36 + Math.random() * 44;
+    const alto = innerHeight + 180;
+    f.style.cssText = 'color:' + t[1] + ';width:' + lato + 'px;height:' + lato + 'px;left:' + (i * 5.6 - 2) + '%';
+    const a = anima(f, [{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(' + alto + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)' }],
+      { duration: 2600 + Math.random() * 2200, delay: Math.random() * 1200, easing: 'linear', fill: 'backwards' });
+    // Senza movimento i fiori stanno fermi, in alto e in basso.
+    if (!a) f.style.top = i % 2 ? '4%' : 'calc(96% - 80px)';
+  }
+  el('finale').querySelector('h1').focus();
 }
 
 /** Dalla home dei giochi: riprende le carte in mano, se ce ne sono. */
@@ -321,37 +353,35 @@ function apriCollegamenti() {
 }
 
 el('nuova').addEventListener('click', nuovaPartita);
-el('pesca').addEventListener('click', () => pesca(1));
-el('timer').addEventListener('click', avviaTimer);
+el('rigioca').addEventListener('click', nuovaPartita);
+el('pesca').addEventListener('click', () => mossa('Carta pescata', false, 1));
+['timer', 'timer-carta'].forEach(id => el(id).addEventListener('click', avviaTimer));
 
 el('carta').addEventListener('click', e => { if (!e.target.closest('button')) tornaHome(aperta); });
 el('indietro').addEventListener('click', () => tornaHome(aperta));
+el('gira').addEventListener('click', () => el('faccia').classList.toggle('girata'));
 ['parola-sopra', 'parola-sotto', 'simbolo'].forEach(id => el(id).addEventListener('click', () => scegli(id)));
-el('scarta').addEventListener('click', () => {
-  const carta = aperta;
-  scartaCarta(carta);
-  vibra();
-  tornaHome(null, true);
-  avviso('Carta scartata', () => {
-    scorrimento = el('scorri').scrollTop;
-    riprendiCarta(carta);
-    tornaHome(carta);
-  });
-});
+el('scarta').addEventListener('click', () => mossa('Carta scartata', true, 0));
+el('cambia').addEventListener('click', () => mossa('Carta cambiata', true, 1));
 el('pesca-due').addEventListener('click', () => {
-  if (spento('pesca-due')) {
-    avviso(SIMBOLI[aperta.tipo] ? 'Prima tocca il simbolo ' + (aperta.tipo === 'gialla' ? '=' : '×')
-      : 'Pesca 2 vale solo per le carte con = o ×');
-    return;
-  }
-  const carta = aperta;
-  // Prima si pesca e poi si scarta: la stessa carta non puo' tornare subito in mano.
-  const pescate = pescaCarte(2);
-  scartaCarta(carta);
-  vibra();
-  tornaHome(null, true);
-  scorriInFondo();
-  if (pescate < 2) avviso('Il mazzo è finito');
+  if (el('pesca-due').getAttribute('aria-disabled') === 'false') mossa('Due carte pescate', true, 2);
+  else avviso(SIMBOLI[aperta.tipo] ? 'Prima tocca il simbolo ' + (aperta.tipo === 'gialla' ? '=' : '×') : 'Vale solo per le carte con = o ×');
+});
+
+function chiudiVolume() {
+  el('pannello-volume').hidden = true;
+  el('apri-volume').setAttribute('aria-expanded', 'false');
+}
+el('apri-volume').addEventListener('click', () => {
+  const apre = el('pannello-volume').hidden;
+  nascondiAvviso();
+  el('pannello-volume').hidden = !apre;
+  el('apri-volume').setAttribute('aria-expanded', String(apre));
+});
+// Un tocco altrove chiude il volume; ogni tocco rinnova lo schermo acceso.
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('#pannello-volume, #apri-volume')) chiudiVolume();
+  if (schermataAperta === 'home' || schermataAperta === 'carta') tieniAcceso(true);
 });
 
 function aggiornaVolume() {
@@ -370,7 +400,9 @@ el('volume').addEventListener('input', () => {
 
 window.addEventListener('resize', adatta);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) fermaTimer(); else adatta();
+  if (document.hidden) { fermaTimer(); return; }
+  adatta();
+  if (voglioAcceso) tieniAcceso(true);
 });
 aggiornaVolume();
 
@@ -391,4 +423,4 @@ function chiudiRegole() {
 }
 
 el('regole-home').addEventListener('click', apriRegole);
-['chiudi-regole', 'regole-capito'].forEach(id => el(id).addEventListener('click', chiudiRegole));
+el('chiudi-regole').addEventListener('click', chiudiRegole);

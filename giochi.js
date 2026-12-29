@@ -32,8 +32,11 @@ function indietro() {
 /** Chiamata quando cambiano tema, caratteri o margini. */
 function aggiornaAspetto() {
   adatta();
-  coloraBarra(aperta ? el('carta') : document.body, schermataAperta !== 'giochi');
+  coloraBarra(el(schermataAperta), schermataAperta !== 'giochi');
 }
 
+preparaPulsanti();
 mostra('giochi');
+// Le parole si misurano con il carattere giusto, quando e' pronto.
+if (document.fonts) document.fonts.load('700 20px Atkinson').then(adatta, () => {});
 caricaParole().catch(() => {});

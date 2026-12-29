@@ -45,8 +45,7 @@ let schermataAperta = 'giochi';
 /** Ogni gioco puo' aggiungere qui cosa fare quando si cambia schermata. */
 const alCambio = [];
 
-/** [vista] da' il colore alla barra di stato, se non e' lo sfondo normale. */
-function mostra(nome, vista) {
+function mostra(nome) {
   alCambio.forEach(f => f(nome));
   schermataAperta = nome;
   document.querySelectorAll('.schermo').forEach(s => {
@@ -54,7 +53,7 @@ function mostra(nome, vista) {
     s.classList.remove('esce');
   });
   nascondiAvviso();
-  coloraBarra(vista || document.body, nome !== 'giochi');
+  coloraBarra(el(nome), nome !== 'giochi');
 }
 
 // --- Parole, le stesse per tutti i giochi ---
@@ -81,6 +80,100 @@ function anima(vista, passi, opzioni) {
 /** Un tocco leggero, solo su Android: Safari non lo permette. */
 function vibra() { if (nativo) nativo.vibra(); }
 
+/** Piu' decisa, per i bip. */
+function vibraForte() {
+  if (nativo) nativo.vibraForte();
+  else if (navigator.vibrate) navigator.vibrate(120);
+}
+
+/** Un solo lampo chiaro; con "riduci movimento" un bordo che resta mezzo secondo. */
+function lampo() {
+  const l = el('lampo');
+  if (anima(l, [{ opacity: 0 }, { opacity: .85, offset: .2 }, { opacity: 0 }], { duration: 450 })) return;
+  l.classList.add('fermo');
+  setTimeout(() => l.classList.remove('fermo'), 500);
+}
+
+// --- Schermo acceso mentre si gioca, fino a 10 minuti dall'ultimo tocco ---
+
+let voglioAcceso = false;
+let blocco = null;
+let spegni = 0;
+
+function tieniAcceso(acceso) {
+  clearTimeout(spegni);
+  voglioAcceso = acceso;
+  if (acceso) spegni = setTimeout(() => tieniAcceso(false), 600000);
+  if (nativo) { nativo.schermoAcceso(acceso); return; }
+  if (acceso && !blocco && navigator.wakeLock) {
+    blocco = navigator.wakeLock.request('screen').then(b => {
+      b.addEventListener('release', () => { blocco = null; });
+      if (!voglioAcceso) b.release();
+      return b;
+    }).catch(() => { blocco = null; });
+  } else if (!acceso && blocco) {
+    blocco.then(b => { if (b) b.release(); });
+  }
+}
+
+// --- Pulsanti a simbolo: tocco lungo per leggere, dito fuori per annullare ---
+
+let pressione = null;
+
+function mostraNuvola(b) {
+  const n = el('nuvola');
+  n.children[0].textContent = b.getAttribute('aria-label');
+  n.children[1].textContent = b.dataset.spiega + ' Per annullare sposta il dito.';
+  n.hidden = false;
+  const r = b.getBoundingClientRect();
+  const m = n.getBoundingClientRect();
+  n.style.left = Math.max(12, Math.min(innerWidth - m.width - 12, r.left + r.width / 2 - m.width / 2)) + 'px';
+  n.style.top = (r.top > m.height + 24 ? r.top - m.height - 14 : r.bottom + 14) + 'px';
+}
+
+function finePressione() {
+  if (!pressione) return;
+  clearTimeout(pressione.attesa);
+  pressione.b.classList.remove('premuto', 'fuori');
+  el('nuvola').hidden = true;
+  pressione = null;
+}
+
+function iniziaPressione(b) {
+  finePressione();
+  b.classList.add('premuto');
+  pressione = { b, attesa: setTimeout(() => mostraNuvola(b), 400) };
+}
+
+function dentro(b, x, y) {
+  const r = b.getBoundingClientRect();
+  return x > r.left - 10 && x < r.right + 10 && y > r.top - 10 && y < r.bottom + 10;
+}
+
+function preparaPulsanti() {
+  document.querySelectorAll('[data-spiega]').forEach(b => {
+    b.addEventListener('touchstart', () => iniziaPressione(b), { passive: true });
+    b.addEventListener('touchmove', e => {
+      if (!pressione) return;
+      const f = !dentro(b, e.touches[0].clientX, e.touches[0].clientY);
+      b.classList.toggle('fuori', f);
+      if (f) { clearTimeout(pressione.attesa); el('nuvola').hidden = true; }
+    }, { passive: true });
+    // Il clic parte da qui, dentro al tocco: cosi' vale anche dopo un tocco lungo e iOS sblocca l'audio.
+    b.addEventListener('touchend', e => {
+      e.preventDefault();
+      const vale = pressione && dentro(b, e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      finePressione();
+      if (vale) b.click();
+    });
+    b.addEventListener('touchcancel', finePressione);
+    b.addEventListener('contextmenu', e => e.preventDefault());
+    b.addEventListener('mousedown', () => iniziaPressione(b));
+    b.addEventListener('mouseup', finePressione);
+    b.addEventListener('mouseleave', finePressione);
+  });
+}
+
 function mescola(lista) {
   for (let i = lista.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -98,7 +191,7 @@ function icona(nome, classe) {
 const righello = document.createElement('canvas').getContext('2d');
 
 function larghezza(testo) {
-  righello.font = '700 100px ' + getComputedStyle(document.body).fontFamily;
+  righello.font = '700 100px Atkinson, system-ui, sans-serif';
   return righello.measureText(testo).width / 100;
 }
 
@@ -116,7 +209,7 @@ function avviso(testo, annulla) {
   el('annulla').hidden = !annulla;
   el('annulla').onclick = annulla ? () => { nascondiAvviso(); annulla(); } : null;
   el('avviso').classList.add('visibile');
-  attesaAvviso = setTimeout(nascondiAvviso, annulla ? 8000 : 4000);
+  attesaAvviso = setTimeout(nascondiAvviso, annulla ? 7000 : 4000);
 }
 
 function nascondiAvviso() {
