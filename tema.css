@@ -68,10 +68,10 @@ header { display: flex; align-items: center; padding: 6px 10px; }
 .banco { margin: auto; padding: 16px 24px 28px; width: 100%; max-width: 440px; }
 .insegna { text-align: center; }
 .insegna .titolo { font: italic 400 min(4rem, 17vw, 84px)/1.25 Molle, cursive; color: #FFD86B; text-shadow: 3px 3px 0 #7E1A29; transform: rotate(-5deg); }
-.ventaglio { width: min(100%, 300px); height: auto; margin: 14px 0 8px; }
-.scaffale { display: grid; grid-gap: 18px; }
+.ventaglio { width: min(100%, 32vh, 300px); height: auto; margin: 10px 0 4px; }
+.scaffale { display: grid; grid-gap: 14px; }
 .gioco {
-  width: 100%; min-height: 84px; padding: 12px 18px; text-align: center; font: 700 min(1.0625rem, 28px)/1.25 Zilla, serif;
+  width: 100%; min-height: 74px; padding: 8px 16px; text-align: center; font: 700 min(1.0625rem, 28px)/1.25 Zilla, serif;
   background: #F6C445; color: #1A1512; border: 3px solid #1A1512; box-shadow: 5px 5px 0 #1A1512;
 }
 .gioco b { display: block; font-size: 1.6em; }

@@ -56,6 +56,20 @@ function mostra(nome) {
   coloraBarra(el(nome), nome !== 'giochi');
 }
 
+/** Apre una schermata e porta il lettore di schermo sul titolo. */
+function apriSchermata(nome) {
+  mostra(nome);
+  el(nome).querySelector('h1').focus({ preventScroll: true });
+}
+
+/** Dove porta il tasto indietro da ogni schermata; se manca, alla home dei giochi. */
+const INDIETRO = {};
+
+/** Funzioni che rimettono a misura le parole quando cambiano schermo o caratteri. */
+const alRidimensiona = [];
+function adattaTutto() { alRidimensiona.forEach(f => f()); }
+window.addEventListener('resize', adattaTutto);
+
 // --- Parole, le stesse per tutti i giochi ---
 
 let parole = [];
@@ -86,6 +100,71 @@ function vibraForte() {
   else if (navigator.vibrate) navigator.vibrate(120);
 }
 
+/** Lunga, da sentire con il telefono in mano senza guardarlo. */
+function vibraLunga() {
+  if (nativo) nativo.vibraLunga();
+  else if (navigator.vibrate) navigator.vibrate(500);
+}
+
+// --- Suoni ---
+
+let audio = null;
+
+/** Da chiamare dentro a un tocco, altrimenti iOS non fa sentire nulla. */
+function sbloccaAudio(pronto, errore) {
+  try {
+    // iOS 17+: i bip si sentono anche con l'iPhone in modalita' silenziosa.
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+  } catch (e) {
+    if (errore) errore();
+    return;
+  }
+  if (audio.state === 'running') pronto();
+  else audio.resume().then(pronto, errore || (() => {}));
+}
+
+function bip(contesto, destinazione, da, durata, frequenza) {
+  const a = da + durata;
+  const suono = contesto.createOscillator();
+  const forma = contesto.createGain();
+  suono.frequency.value = frequenza;
+  // Inizio e fine sfumati, per non sentire "clic".
+  forma.gain.setValueAtTime(0, da);
+  forma.gain.linearRampToValueAtTime(0.9, da + 0.01);
+  forma.gain.setValueAtTime(0.9, a - 0.01);
+  forma.gain.linearRampToValueAtTime(0, a);
+  suono.connect(forma);
+  forma.connect(destinazione);
+  suono.start(da);
+  suono.stop(a);
+}
+
+/** Suoni programmati in anticipo, che si possono zittire tutti insieme. */
+function canaleSuoni() {
+  let uscita = null;
+  const canale = {
+    attivo: () => !!uscita,
+    zitto() {
+      if (uscita) uscita.disconnect();
+      uscita = null;
+    },
+    /** [serve] si controlla quando l'audio e' pronto: intanto la schermata puo' essere cambiata. */
+    suona(serve, programma) {
+      canale.zitto();
+      sbloccaAudio(() => {
+        if (!serve()) return;
+        canale.zitto();
+        uscita = audio.createGain();
+        uscita.gain.value = .6;
+        uscita.connect(audio.destination);
+        programma(uscita);
+      });
+    }
+  };
+  return canale;
+}
+
 /** Un solo lampo chiaro; con "riduci movimento" un bordo che resta mezzo secondo. */
 function lampo() {
   const l = el('lampo');
@@ -98,6 +177,8 @@ function lampo() {
 
 let voglioAcceso = false;
 let blocco = null;
+/** Schermate in cui lo schermo non si spegne. */
+const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno'];
 let spegni = 0;
 
 function tieniAcceso(acceso) {
@@ -123,7 +204,7 @@ let pressione = null;
 function mostraNuvola(b) {
   const n = el('nuvola');
   n.children[0].textContent = b.getAttribute('aria-label');
-  n.children[1].textContent = b.dataset.spiega + ' Per annullare sposta il dito.';
+  n.children[1].textContent = b.dataset.spiega ? b.dataset.spiega + ' Per annullare sposta il dito.' : 'Tieni premuto. Chi indovina non deve guardare!';
   n.hidden = false;
   const r = b.getBoundingClientRect();
   const m = n.getBoundingClientRect();
@@ -155,7 +236,7 @@ function preparaPulsanti() {
     b.addEventListener('touchstart', () => iniziaPressione(b), { passive: true });
     b.addEventListener('touchmove', e => {
       if (!pressione) return;
-      const f = !dentro(b, e.touches[0].clientX, e.touches[0].clientY);
+      const f = !dentro(b, e.targetTouches[0].clientX, e.targetTouches[0].clientY);
       b.classList.toggle('fuori', f);
       if (f) { clearTimeout(pressione.attesa); el('nuvola').hidden = true; }
     }, { passive: true });
@@ -196,6 +277,52 @@ function larghezza(testo) {
 }
 
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+/** Parola piu' grande possibile dentro alla sua scatola. */
+function riempi(p) {
+  const s = p.parentNode;
+  if (p.textContent && s.clientWidth) p.style.fontSize = Math.min(s.clientHeight * .5, (s.clientWidth - 32) / larghezza(p.textContent)) + 'px';
+}
+
+// --- Occhio: una parola segreta si rivede solo finche' si tiene premuto ---
+
+function preparaOcchio(bottone, pannello, parola) {
+  const testo = pannello.firstElementChild;
+  let attesa = 0;
+  const chiudi = () => {
+    clearTimeout(attesa);
+    attesa = 0;
+    pannello.hidden = true;
+    testo.textContent = '';
+  };
+  const apri = e => {
+    e.preventDefault();
+    chiudi();
+    attesa = setTimeout(() => {
+      attesa = 0;
+      el('nuvola').hidden = true;
+      testo.textContent = parola();
+      pannello.hidden = false;
+      riempi(testo);
+    }, 700);
+  };
+  const lascia = () => {
+    const breve = attesa;
+    if (!breve && pannello.hidden) return;
+    chiudi();
+    if (!breve) return;
+    mostraNuvola(bottone);
+    setTimeout(() => { if (!pressione) el('nuvola').hidden = true; }, 2200);
+  };
+  bottone.addEventListener('pointerdown', apri);
+  bottone.addEventListener('contextmenu', e => e.preventDefault());
+  ['pointerup', 'pointercancel'].forEach(t => window.addEventListener(t, lascia));
+  bottone.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) apri(e); });
+  bottone.addEventListener('keyup', chiudi);
+  bottone.addEventListener('blur', chiudi);
+  document.addEventListener('visibilitychange', chiudi);
+  alCambio.push(() => { chiudi(); el('nuvola').hidden = true; });
+}
 
 // --- Avvisi ---
 

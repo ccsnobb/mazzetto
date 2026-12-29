@@ -80,7 +80,7 @@ alCambio.push(nome => {
   if (animCarta) { animCarta.cancel(); animCarta = null; }
   fermaTimer();
   chiudiVolume();
-  tieniAcceso(nome === 'home' || nome === 'carta');
+  tieniAcceso(IN_GIOCO.includes(nome));
 });
 
 function disegnaMano() {
@@ -221,7 +221,6 @@ function adatta() { adattaMano(); adattaCarta(); }
 
 // --- Timer sonoro ---
 
-let audio = null;
 let uscita = null;
 let attese = [];
 let giroTimer = 0;
@@ -233,20 +232,7 @@ const guadagno = () => Math.pow(el('volume').value / 100, 2);
 function programmaBip(contesto, destinazione, partenza) {
   for (let s = 1; s <= SECONDI_TIMER; s++) {
     const ultimo = s === SECONDI_TIMER;
-    const da = partenza + s;
-    const a = da + (ultimo ? 0.5 : 0.15);
-    const suono = contesto.createOscillator();
-    const forma = contesto.createGain();
-    suono.frequency.value = ultimo ? 1320 : 880;
-    // Inizio e fine sfumati, per non sentire "clic".
-    forma.gain.setValueAtTime(0, da);
-    forma.gain.linearRampToValueAtTime(0.9, da + 0.01);
-    forma.gain.setValueAtTime(0.9, a - 0.01);
-    forma.gain.linearRampToValueAtTime(0, a);
-    suono.connect(forma);
-    forma.connect(destinazione);
-    suono.start(da);
-    suono.stop(a);
+    bip(contesto, destinazione, partenza + s, ultimo ? 0.5 : 0.15, ultimo ? 1320 : 880);
   }
 }
 
@@ -254,15 +240,6 @@ function avviaTimer() {
   fermaTimer();
   if (Number(el('volume').value) === 0) avviso('Il volume è a zero: guarda i numeri');
   const giro = giroTimer;
-  // Contesto creato e sbloccato dentro al tocco: iOS altrimenti non fa sentire nulla.
-  try {
-    // iOS 17+: i bip si sentono anche con l'iPhone in modalita' silenziosa.
-    if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
-  } catch (e) {
-    avviso('Audio non disponibile');
-    return;
-  }
   const parti = () => {
     if (giro !== giroTimer) return;
     uscita = audio.createGain();
@@ -277,8 +254,7 @@ function avviaTimer() {
     }
     attese.push(setTimeout(() => { vista.classList.remove('conta'); lampo(); }, SECONDI_TIMER * 1000));
   };
-  if (audio.state === 'running') parti();
-  else audio.resume().then(parti, () => avviso('Audio non disponibile'));
+  sbloccaAudio(parti, () => avviso('Audio non disponibile'));
 }
 
 function fermaTimer() {
@@ -292,9 +268,6 @@ function fermaTimer() {
 }
 
 // --- Comandi ---
-
-// aria-disabled e non disabled: VoiceOver lo legge e il tocco non arriva alla carta sotto.
-const spento = id => el(id).getAttribute('aria-disabled') === 'true';
 
 /** Fa una mossa, torna al tavolo e lascia qualche secondo per annullarla. */
 function mossa(testo, scarta, quante) {
@@ -381,7 +354,7 @@ el('apri-volume').addEventListener('click', () => {
 // Un tocco altrove chiude il volume; ogni tocco rinnova lo schermo acceso.
 document.addEventListener('pointerdown', e => {
   if (!e.target.closest('#pannello-volume, #apri-volume')) chiudiVolume();
-  if (schermataAperta === 'home' || schermataAperta === 'carta') tieniAcceso(true);
+  if (IN_GIOCO.includes(schermataAperta)) tieniAcceso(true);
 });
 
 function aggiornaVolume() {
@@ -398,7 +371,7 @@ el('volume').addEventListener('input', () => {
   try { localStorage.setItem('mazzetto-volume', el('volume').value); } catch (e) { /* idem */ }
 });
 
-window.addEventListener('resize', adatta);
+alRidimensiona.push(adatta);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { fermaTimer(); return; }
   adatta();
@@ -410,9 +383,8 @@ aggiornaVolume();
 
 function apriRegole() {
   scorrimento = el('scorri').scrollTop;
-  mostra('regole');
+  apriSchermata('regole');
   el('regole').querySelector('.pagina').scrollTop = 0;
-  el('regole').querySelector('h1').focus();
 }
 
 function chiudiRegole() {
@@ -424,3 +396,5 @@ function chiudiRegole() {
 
 el('regole-home').addEventListener('click', apriRegole);
 el('chiudi-regole').addEventListener('click', chiudiRegole);
+INDIETRO.carta = () => tornaHome(aperta);
+INDIETRO.regole = chiudiRegole;

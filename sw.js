@@ -1,6 +1,6 @@
 // A ogni pubblicazione cambiare il numero: cosi' i telefoni scaricano la versione nuova.
-const VERSIONE = 'mazzetto-4';
-const FILE = ['./', 'index.html', 'tema.css', 'collegamenti.css', 'comune.js', 'collegamenti.js', 'giochi.js', 'parole.txt',
+const VERSIONE = 'mazzetto-5';
+const FILE = ['./', 'index.html', 'tema.css', 'collegamenti.css', 'indizi.css', 'scarabocchi.css', 'comune.js', 'collegamenti.js', 'minigiochi.js', 'indizi.js', 'scarabocchi.js', 'giochi.js', 'parole.txt', 'disegni.txt',
   'caratteri/atkinson-hyperlegible-latin-400-normal.woff2', 'caratteri/atkinson-hyperlegible-latin-700-normal.woff2',
   'caratteri/zilla-slab-latin-700-normal.woff2', 'caratteri/molle-latin-400-italic.woff2', 'manifest.webmanifest',
   'apple-touch-icon.png', 'icona-192.png', 'icona-512.png'];

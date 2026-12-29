@@ -1,0 +1,41 @@
+/* Scarabocchi */
+.verde { background-color: #A9D8B0; color: var(--inchiostro); }
+.lilla { background-color: #CDBAE6; color: var(--inchiostro); }
+#tavolo-scarabocchi { flex: 1; min-height: 0; display: flex; padding: 6px 16px 16px; width: 100%; max-width: 640px; margin: 0 auto; }
+#disegno-io > svg:not(.fiore) { width: 84px; height: 84px; }
+#disegno-io .fiore { width: 620px; height: 620px; }
+#scarabocchi .barra, #disegno .barra { padding: 0; }
+#disegno #avviso { bottom: 16px; pointer-events: none; }
+
+/* Carta: cinque categorie, una parola ciascuna */
+#voci { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; width: 100%; max-width: 640px; margin: 0 auto; padding: 4px 16px 16px; }
+.voce { flex: 1 0 auto; min-height: 74px; display: flex; align-items: center; padding: 8px 18px; text-align: left; border-radius: 26px 8px 26px 8px; }
+.voce + .voce { margin-top: 10px; }
+.voce:active { transform: scale(.98); }
+.voce svg { width: 40px; height: 40px; margin-right: 16px; }
+.voce span { flex: 1; min-width: 0; }
+.voce small { display: block; font-size: min(1rem, 24px); line-height: 1.2; }
+.voce b { display: block; font-size: 1.75rem; line-height: 1.2; white-space: nowrap; }
+
+/* Chi disegna decide se gli altri vedono la categoria */
+.interruttore { flex: none; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px 10px; font-size: min(1.125rem, 28px); font-weight: 700; cursor: pointer; }
+.interruttore input { flex: none; width: 28px; height: 28px; margin: 0 12px 0 0; accent-color: var(--tasto); }
+#categoria { flex: none; align-self: center; display: flex; align-items: center; margin: 0 0 8px; padding: 4px 18px 4px 12px; border-radius: 18px 6px 18px 6px; font-size: min(1.25rem, 30px); font-weight: 700; }
+#categoria svg { margin-right: 8px; }
+
+/* Foglio: bianco anche con il tema scuro */
+#disegno header { padding: 4px 6px; }
+#minuto { margin: 0 auto 0 4px; min-width: 44px; padding: 2px 8px; border-radius: 12px 5px 12px 5px; text-align: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#minuto.finito { background: #FFD86B; color: #17231D; }
+#foglio { flex: 1; min-height: 0; width: calc(100% - 16px); margin: 0 8px 8px; border-radius: 24px 8px 24px 8px; background: #FFFFFF; touch-action: none; cursor: crosshair; }
+/* Minuto scaduto: la penna e' ferma finche' non si tocca. */
+#continua { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--sotto) + 24px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 48px); padding: 0 22px 0 16px; font-size: min(1.2rem, 28px); font-weight: 700; box-shadow: 0 0 0 4px #FFFFFF; }
+#continua svg { width: 32px; height: 32px; margin-right: 10px; }
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #disegno-io > svg:not(.fiore) { width: 60px; height: 60px; }
+  .interruttore { min-height: 44px; padding-bottom: 4px; }
+  #categoria { position: absolute; top: calc(var(--sopra) + 14px); left: 50%; transform: translateX(-50%); }
+  #voci { flex-direction: row; flex-wrap: wrap; max-width: none; align-content: flex-start; }
+  .voce, .voce + .voce { flex: 1 1 40%; min-height: 58px; padding: 4px 14px; margin: 0 8px 8px 0; }
+}
