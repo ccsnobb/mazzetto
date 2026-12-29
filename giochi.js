@@ -2,7 +2,7 @@
 // La home di Mazzetto: da qui si entra in ogni gioco.
 
 function vaiAiGiochi() {
-  const da = { indizi: 'apri-indizi', scarabocchi: 'apri-scarabocchi', imbucato: 'apri-imbucato' }[schermataAperta] || 'apri-collegamenti';
+  const da = { indizi: 'apri-indizi', scarabocchi: 'apri-scarabocchi', imbucato: 'apri-imbucato', installa: 'apri-installa' }[schermataAperta] || 'apri-collegamenti';
   mostra('giochi');
   el(da).focus({ preventScroll: true });
 }
