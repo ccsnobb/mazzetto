@@ -180,7 +180,7 @@ function lampo() {
 let voglioAcceso = false;
 let blocco = null;
 /** Schermate in cui lo schermo non si spegne. */
-const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno', 'passa', 'vietate', 'scelgo', 'indovina'];
+const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno', 'passa', 'vietate', 'scelgo', 'indovina', 'conto', 'lettere', 'parola', 'patata', 'intesa'];
 let spegni = 0;
 
 function tieniAcceso(acceso) {

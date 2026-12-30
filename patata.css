@@ -1,0 +1,28 @@
+/* Patata bollente e D'intesa */
+#tavolo-patata, #tavolo-gioco-intesa, #tavolo-intesa { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 16px 16px; width: 100%; max-width: 640px; margin: 0 auto; }
+#carta-patata, #carta-intesa { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 18px; text-align: center; border-radius: 34px 10px 34px 10px; }
+#dillo, #stato-intesa { margin: 0 0 12px; font-size: min(1.25rem, 28px); font-weight: 700; line-height: 1.2; }
+#tema, #parola-intesa { margin: 0; font-weight: 700; line-height: 1.2; }
+#parola-intesa { white-space: nowrap; }
+#via-patata { margin-top: 14px; }
+#patata.scotta { --sfondo: #A3261C; --testo: #FFFFFF; --tasto: #FFD86B; --su-tasto: #17231D; color: #FFFFFF; }
+#patata.scotta #dillo { font-size: min(2.6rem, 13vw, 60px); }
+
+#tavolo-intesa { overflow-y: auto; }
+#esito-intesa { flex: none; margin: 0 0 14px; text-align: center; font-size: min(1.375rem, 34px); line-height: 1.25; }
+#esito-intesa:empty { display: none; }
+#esito-intesa b { display: block; font-size: 1.4em; }
+#tempo-intesa { margin: 0 auto 0 4px; min-width: 52px; padding: 2px 8px; border-radius: 12px 5px 12px 5px; text-align: center; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#tempo-intesa.finito { background: #FFD86B; color: #17231D; }
+#tavolo-gioco-intesa .comandi { margin-top: 14px; }
+#passo, #sbagliata { background: none; color: var(--testo); box-shadow: inset 0 0 0 3px var(--tasto); }
+#stop, #giusta { flex-grow: 1.3; }
+:root[data-sfondo] #carta-intesa { box-shadow: 0 0 0 4px #FFFFFF; }
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #tavolo-patata, #tavolo-gioco-intesa, #tavolo-intesa { max-width: none; padding-top: 0; padding-bottom: 10px; }
+  #tavolo-intesa { flex-direction: row; align-items: stretch; }
+  #esito-intesa { flex: 1; align-self: center; margin: 0 14px 0 0; }
+  #dillo, #stato-intesa { margin-bottom: 4px; }
+  #via-patata, #tavolo-gioco-intesa .comandi { margin-top: 8px; }
+}

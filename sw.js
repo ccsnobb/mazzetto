@@ -1,6 +1,6 @@
 // A ogni pubblicazione cambiare il numero: cosi' i telefoni scaricano la versione nuova.
-const VERSIONE = 'mazzetto-9';
-const FILE = ['./', 'index.html', 'tema.css', 'collegamenti.css', 'indizi.css', 'scarabocchi.css', 'imbucato.css', 'vietate.css', 'dieci.css', 'conta.css', 'installa.css', 'comune.js', 'collegamenti.js', 'minigiochi.js', 'indizi.js', 'scarabocchi.js', 'imbucato.js', 'vietate.js', 'dieci.js', 'conta.js', 'installa.js', 'giochi.js', 'parole.txt', 'disegni.txt', 'vietate.txt', 'estremi.txt',
+const VERSIONE = 'mazzetto-10';
+const FILE = ['./', 'index.html', 'tema.css', 'collegamenti.css', 'indizi.css', 'scarabocchi.css', 'imbucato.css', 'vietate.css', 'dieci.css', 'conta.css', 'attrezzi.css', 'patata.css', 'installa.css', 'comune.js', 'collegamenti.js', 'minigiochi.js', 'indizi.js', 'scarabocchi.js', 'imbucato.js', 'vietate.js', 'dieci.js', 'conta.js', 'attrezzi.js', 'patata.js', 'intesa.js', 'installa.js', 'giochi.js', 'parole.txt', 'disegni.txt', 'vietate.txt', 'estremi.txt', 'temi.txt',
   'caratteri/atkinson-hyperlegible-latin-400-normal.woff2', 'caratteri/atkinson-hyperlegible-latin-700-normal.woff2',
   'caratteri/zilla-slab-latin-700-normal.woff2', 'caratteri/molle-latin-400-italic.woff2', 'manifest.webmanifest',
   'apple-touch-icon.png', 'icona-192.png', 'icona-512.png', 'icona-maschera-512.png'];

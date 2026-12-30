@@ -1,0 +1,58 @@
+/* Attrezzi: nella home una riga di bottoni piu' piccoli, chiari per distinguerli dai giochi */
+.attrezzi { flex: none; display: flex; }
+.attrezzo { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: center; padding: 2px 4px; font: 700 min(1.125rem, 4.6vw, 26px)/1.2 Zilla, serif; background: #FFF7E6; color: #1A1512; border: 3px solid #1A1512; box-shadow: 4px 4px 0 #1A1512; }
+.attrezzo + .attrezzo { margin-left: 12px; }
+.attrezzo svg { width: 22px; height: 22px; margin-right: 6px; }
+.attrezzo:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #1A1512; }
+.attrezzo:focus-visible { outline-color: #FFFFFF; outline-offset: 5px; }
+
+/* Timer */
+#tavolo-tempo, #tavolo-lettere, #tavolo-parola, #tavolo-conto { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 16px 16px; width: 100%; max-width: 640px; margin: 0 auto; }
+#tavolo-tempo { overflow-y: auto; }
+.grande { flex: none; min-height: 76px; height: auto; padding: 4px 12px; font-size: min(1.4rem, 34px); font-weight: 700; line-height: 1.15; }
+.grande svg { width: 34px; height: 34px; margin-right: 10px; }
+
+/* Conto alla rovescia: solo le cifre */
+.quadrante { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#cifre { margin: 0; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#conto.ultimi { --sfondo: #F7CB3E; --testo: #17231D; --tasto: #1E5B46; --su-tasto: #FFFFFF; color: #17231D; }
+.comandi { flex: none; display: flex; }
+.comandi .grande { flex: 1; font-size: min(1.2rem, 21px); padding: 4px 8px; }
+.comandi .grande svg { width: 28px; height: 28px; margin-right: 8px; }
+.comandi .grande + .grande { margin-left: 12px; }
+.comandi #ricomincia { flex-grow: 1.3; background: none; color: var(--testo); box-shadow: inset 0 0 0 3px var(--tasto); }
+
+/* Lettera */
+#nuova-lettera, #nuova-parola { position: relative; flex: 1; min-height: 130px; width: 100%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 34px 10px 34px 10px; font-weight: 700; }
+#lettera { line-height: 1; }
+#lettera:empty { display: none; }
+#invito-lettera, #invito-parola { font-size: min(1.125rem, 28px); }
+#lettera:empty + #invito-lettera, #parola-caso:empty + #invito-parola { font-size: min(1.6rem, 36px); }
+#parola-caso { line-height: 1.3; white-space: nowrap; }
+#lettere-uscite { flex: none; margin: 10px 0 0; min-height: 1.35em; text-align: center; font-size: min(1.0625rem, 24px); font-weight: 700; }
+.scelte { flex: none; display: flex; flex-wrap: wrap; justify-content: center; }
+.scelte .interruttore { min-height: 48px; padding: 0 10px; }
+/* Tre tempi accanto alla lettera */
+.tempi { flex: none; display: flex; align-items: center; margin-top: 8px; }
+.tempi > svg { width: 34px; height: 34px; margin-right: 4px; }
+.tempi .tasto { height: 60px; margin-left: 8px; font-size: min(1.2rem, 22px); font-weight: 700; }
+/* Lunghezza della parola */
+.lunghezze { flex: none; display: flex; flex-wrap: wrap; justify-content: center; margin: 10px 0 0; padding: 0; border: 0; }
+.lunghezze label { position: relative; flex: 1 0 auto; margin: 4px; }
+.lunghezze input { position: absolute; opacity: 0; width: 100%; height: 100%; left: 0; top: 0; margin: 0; }
+.lunghezze span { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 12px; border-radius: 18px 6px 18px 6px; box-shadow: inset 0 0 0 3px var(--tasto); font-size: min(1.125rem, 28px); font-weight: 700; }
+.lunghezze :checked + span { background: var(--tasto); color: var(--su-tasto); }
+.lunghezze :focus-visible + span { outline: 4px solid currentColor; outline-offset: 2px; }
+
+@media (max-width: 340px) { .comandi .grande { font-size: 17px; padding: 4px; } .comandi .grande svg { width: 24px; height: 24px; margin-right: 6px; } }
+@media (orientation: landscape) and (max-height: 480px) {
+  #tavolo-tempo, #tavolo-lettere, #tavolo-parola, #tavolo-conto { max-width: none; padding-top: 0; padding-bottom: 10px; }
+  .grande { min-height: 56px; }
+  .tempi .tasto { height: 54px; }
+  .lunghezze { margin-top: 4px; }
+  .lunghezze span { min-height: 46px; }
+  #tavolo-tempo { flex-direction: row; }
+  #tavolo-lettere { display: grid; grid-template-columns: 1.1fr 1fr; grid-gap: 0 16px; align-content: stretch; grid-template-rows: 1fr auto auto; }
+  #nuova-lettera { grid-row: 1 / 4; }
+  #lettere-uscite { align-self: center; }
+}
