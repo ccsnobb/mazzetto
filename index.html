@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="indizi.css">
 <link rel="stylesheet" href="scarabocchi.css">
 <link rel="stylesheet" href="imbucato.css">
+<link rel="stylesheet" href="vietate.css">
 <link rel="stylesheet" href="installa.css">
 <script src="comune.js"></script>
 </head>
@@ -51,6 +52,8 @@
   <symbol id="i-condividi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12,14.500V2.500M8,6.300L12,2.500L16,6.300"/><path d="M8.500,9.500H7A2,2 0 0 0 5,11.500V19.500A2,2 0 0 0 7,21.500H17A2,2 0 0 0 19,19.500V11.500A2,2 0 0 0 17,9.500H15.500"/></g></symbol>
   <symbol id="i-aggiungi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12,8V16M8,12H16"/></g></symbol>
   <symbol id="i-fatto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500,12.500L10,18L20,6.500"/></g></symbol>
+  <symbol id="i-vietato" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20,11.500C20,15.600 16.400,18.500 12,18.500C11,18.500 10,18.400 9.100,18.100L4.500,20.500L5.600,16.200C4.600,14.900 4,13.300 4,11.500C4,7.400 7.600,4.500 12,4.500C16.400,4.500 20,7.400 20,11.500Z"/><path d="M9.700,9.200L14.300,13.800M14.300,9.200L9.700,13.800"/></g></symbol>
+  <symbol id="i-avanti" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4,12H19.500M13,5L20,12L13,19"/></g></symbol>
   <symbol id="i-scrivi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4,20L5,15.500L16,4.500A2.300,2.300 0 0 1 19.500,8L8.500,19Z"/><path d="M13.500,7L17,10.500"/></g></symbol>
   <symbol id="i-regole" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.300,9.300A2.800,2.800 0 1 1 12,12.600V13.700M12,16.900V17"/></g></symbol>
   <symbol id="i-uguale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5,9H19M5,15H19" stroke-width="3.200"/></g></symbol>
@@ -72,6 +75,7 @@
       <button id="apri-indizi" class="gioco"><b>Indizi</b> Una parola a testa</button>
       <button id="apri-scarabocchi" class="gioco"><b>Scarabocchi</b> Disegna e fai indovinare</button>
       <button id="apri-imbucato" class="gioco"><b>L'imbucato</b> Uno non sa la parola</button>
+      <button id="apri-nondirlo" class="gioco"><b>Non dirlo</b> Occhio alle parole vietate</button>
       <button id="apri-installa" hidden><svg aria-hidden="true"><use href="#i-installa"/></svg><span>Metti Mazzetto nella home</span></button>
       <noscript>Per giocare serve JavaScript.</noscript>
     </div>
@@ -268,6 +272,57 @@
   </div>
 </main>
 
+<main id="nondirlo" class="schermo" hidden>
+  <header>
+    <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi" data-spiega="Torna alla prima schermata."><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Non dirlo</h1>
+    <button id="regole-apri-nondirlo" class="tasto-icona a-destra" aria-label="Come si gioca" data-spiega="Le regole di Non dirlo."><svg aria-hidden="true"><use href="#i-regole"/></svg></button>
+  </header>
+  <div id="tavolo-nondirlo">
+    <p id="esito-vietate" role="status"></p>
+    <button id="tocca-a-me" class="ruolo rossa"><svg class="fiore" aria-hidden="true"><use href="#p-rossa"/></svg><svg aria-hidden="true"><use href="#i-vietato"/></svg><span>Tocca a me</span></button>
+  </div>
+  <div class="barra"></div>
+</main>
+
+<main id="vietate" class="schermo" hidden>
+  <h1 class="solo-voce" tabindex="-1">Fai indovinare</h1>
+  <header>
+    <button id="chiudi-vietate" class="tasto-icona" aria-label="Torna a Non dirlo" data-spiega="Interrompe il turno."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
+    <span id="tempo-vietate" role="timer" aria-label="Secondi rimasti"></span>
+    <button id="annulla-vietata" class="tasto-icona" aria-label="Annulla" data-spiega="Torna alla carta di prima."><svg aria-hidden="true"><use href="#i-annulla"/></svg></button>
+  </header>
+  <div id="carta-vietata" class="rossa">
+    <p id="da-dire" aria-live="polite"></p>
+    <ul id="da-non-dire" role="list" aria-label="Parole vietate"></ul>
+  </div>
+  <div class="risposte">
+    <button id="passata" class="tasto"><svg aria-hidden="true"><use href="#i-avanti"/></svg>Passa</button>
+    <button id="indovinata" class="tasto"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Indovinata</button>
+  </div>
+</main>
+
+<main id="regole-nondirlo" class="schermo" hidden>
+  <header>
+    <button id="chiudi-regole-nondirlo" class="tasto-icona" aria-label="Torna a Non dirlo" data-spiega="Torna al gioco."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Come si gioca</h1>
+  </header>
+  <div class="pagina" tabindex="0">
+    <p class="scopo"><b>Fai indovinare la parola alla tua squadra, senza dire quelle vietate.</b> Hai un minuto.</p>
+    <h2>1. Due squadre</h2>
+    <p>Si gioca da 4 in su, una squadra alla volta. Chi deve far indovinare prende il telefono e tocca <b>Tocca a me</b>.</p>
+    <h2>2. Parla!</h2>
+    <p>In alto c'è la parola da far indovinare, sotto le cinque <b>vietate</b>. Non vale dire neanche un pezzo della parola, tradurla o fare gesti.</p>
+    <p>Un avversario guarda la carta insieme a te e controlla.</p>
+    <h2>3. Avanti un'altra</h2>
+    <p>La squadra ha indovinato? Tocca <b>Indovinata</b>. Hai detto una parola vietata, o è troppo difficile? Tocca <b>Passa</b>.</p>
+    <h2>4. I punti</h2>
+    <p>Allo scadere il telefono suona e dice quante ne avete fatte. Un punto a voi per ogni <b>indovinata</b>, uno agli avversari per ogni <b>passata</b>. Poi tocca a loro.</p>
+    <h2>I pulsanti</h2>
+    <ul class="legenda" role="list"><li><svg aria-hidden="true"><use href="#i-annulla"/></svg><span><b>Annulla</b> Torna alla carta di prima, se hai toccato per sbaglio.</span></li></ul>
+  </div>
+</main>
+
 <main id="home" class="schermo" hidden>
   <header>
     <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi" data-spiega="Torna alla prima schermata."><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
@@ -359,6 +414,7 @@
 <script src="indizi.js"></script>
 <script src="scarabocchi.js"></script>
 <script src="imbucato.js"></script>
+<script src="vietate.js"></script>
 <script src="installa.js"></script>
 <script src="giochi.js"></script>
 </body>

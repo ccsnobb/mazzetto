@@ -68,10 +68,10 @@ header { display: flex; align-items: center; padding: 6px 10px; }
 .banco { margin: auto; padding: 16px 24px 28px; width: 100%; max-width: 440px; }
 .insegna { text-align: center; }
 .insegna .titolo { font: italic 400 min(4rem, 17vw, 84px)/1.25 Molle, cursive; color: #FFD86B; text-shadow: 3px 3px 0 #7E1A29; transform: rotate(-5deg); }
-.ventaglio { width: min(100%, 32vh, 300px); height: auto; margin: 10px 0 4px; }
-.scaffale { display: grid; grid-gap: 14px; }
+.ventaglio { width: max(84px, min(100%, 300px, 130vh - 740px)); height: auto; margin: 10px 0 4px; }
+.scaffale { display: grid; grid-gap: 12px; }
 .gioco {
-  width: 100%; min-height: 74px; padding: 8px 16px; text-align: center; font: 700 min(1.0625rem, 28px)/1.25 Zilla, serif;
+  width: 100%; min-height: 68px; padding: 5px 16px; text-align: center; font: 700 min(1.0625rem, 28px)/1.25 Zilla, serif;
   background: #F6C445; color: #1A1512; border: 3px solid #1A1512; box-shadow: 5px 5px 0 #1A1512;
 }
 .gioco b { display: block; font-size: 1.6em; }
@@ -145,13 +145,18 @@ header { display: flex; align-items: center; padding: 6px 10px; }
 
 /* Schermi piccoli: tutti i giochi visibili senza scorrere */
 @media (orientation: portrait) and (max-height: 600px) {
-  .banco { padding: 8px 24px 16px; }
-  .ventaglio { width: 104px; margin: 4px 0; }
+  .banco { padding: 4px 24px 12px; }
+  .insegna { display: flex; align-items: center; justify-content: space-between; }
+  .insegna .titolo { font-size: min(3rem, 13.5vw, 56px); }
+  .ventaglio { width: 72px; margin: 4px 0; }
 }
 @media (orientation: landscape) and (max-height: 480px) {
-  .banco { max-width: 760px; padding: 8px 24px 16px; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 32px; align-items: center; }
-  .insegna .titolo { font-size: min(3.4rem, 9vw); }
-  .ventaglio { width: min(100%, 210px); margin: 4px 0; }
+  .banco { max-width: 900px; padding: 8px 20px 12px; display: grid; grid-template-columns: 1fr 2.4fr; grid-gap: 20px; align-items: center; }
+  .insegna .titolo { font-size: min(3rem, 6.4vw); }
+  .ventaglio { width: min(100%, 170px); margin: 4px 0; }
+  .scaffale { grid-template-columns: 1fr 1fr; }
+  .gioco { padding: 5px 8px; }
+  #errore, #apri-installa { grid-column: 1 / -1; }
   .tasto { height: 58px; }
 }
 @media (prefers-reduced-motion: reduce) { .tasto, .tasto-icona, .piccola { transition: none; } }

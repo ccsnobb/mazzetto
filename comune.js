@@ -149,6 +149,8 @@ function canaleSuoni() {
       if (uscita) uscita.disconnect();
       uscita = null;
     },
+    /** Lascia finire i suoni gia' programmati. */
+    lascia() { uscita = null; },
     /** [serve] si controlla quando l'audio e' pronto: intanto la schermata puo' essere cambiata. */
     suona(serve, programma) {
       canale.zitto();
@@ -178,7 +180,7 @@ function lampo() {
 let voglioAcceso = false;
 let blocco = null;
 /** Schermate in cui lo schermo non si spegne. */
-const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno', 'passa'];
+const IN_GIOCO = ['home', 'carta', 'turno', 'indizio', 'scheda', 'disegno', 'passa', 'vietate'];
 let spegni = 0;
 
 function tieniAcceso(acceso) {

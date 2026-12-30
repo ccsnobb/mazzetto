@@ -1,0 +1,33 @@
+/* Non dirlo */
+#tavolo-nondirlo { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 6px 16px 16px; width: 100%; max-width: 640px; margin: 0 auto; }
+#nondirlo .barra { padding: 0; }
+#tocca-a-me > svg:not(.fiore) { width: 84px; height: 84px; }
+#tocca-a-me .fiore { width: 620px; height: 620px; }
+#esito-vietate { flex: none; margin: 0 0 14px; text-align: center; font-size: min(1.375rem, 34px); line-height: 1.25; }
+#esito-vietate:empty { display: none; }
+#esito-vietate b { display: block; font-size: 1.4em; }
+
+#vietate header { padding: 4px 6px; }
+#tempo-vietate { margin: 0 auto 0 4px; min-width: 52px; padding: 2px 8px; border-radius: 12px 5px 12px 5px; text-align: center; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+#tempo-vietate.finito { background: #FFD86B; color: #17231D; }
+#carta-vietata { flex: 1; min-height: 0; margin: 0 12px; padding: 16px 20px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-evenly; border-radius: 34px 10px 34px 10px; }
+#da-dire { margin: 0; text-align: center; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+#da-non-dire { list-style: none; margin: 0; padding: 0; align-self: center; line-height: 1.45; white-space: nowrap; }
+#da-non-dire li::before { content: "×"; display: inline-block; width: 1em; margin-right: .2em; font-weight: 700; }
+#carta-vietata.affiancate { flex-direction: row; align-items: center; }
+#carta-vietata.affiancate > * { flex: 1; }
+.risposte { flex: none; display: flex; width: 100%; max-width: 640px; margin: 0 auto; padding: 12px; }
+.risposte .tasto { height: 76px; font-size: min(1.25rem, 24px); font-weight: 700; }
+.risposte .tasto + .tasto { flex: 1.3; margin-left: 12px; }
+.risposte svg { width: 28px; height: 28px; margin-right: 6px; }
+#passata { background: none; color: var(--testo); box-shadow: inset 0 0 0 3px var(--tasto); }
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #tavolo-nondirlo { flex-direction: row; align-items: stretch; max-width: none; }
+  #esito-vietate { flex: 1; align-self: center; margin: 0 14px 0 0; }
+  #tocca-a-me > svg:not(.fiore) { width: 60px; height: 60px; }
+  .risposte { padding: 8px 12px; }
+  .risposte .tasto { height: 56px; }
+}
+
+@media (max-width: 340px) { .risposte .tasto { font-size: 17px; } }
