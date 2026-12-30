@@ -94,7 +94,10 @@
       <noscript>Per giocare serve JavaScript.</noscript>
     </div>
     <div class="attrezzi" role="group" aria-label="Attrezzi"><button id="apri-tempo" class="attrezzo"><svg aria-hidden="true"><use href="#i-timer"/></svg>Timer</button><button id="apri-lettere" class="attrezzo"><svg aria-hidden="true"><use href="#i-lettera"/></svg>Lettera</button><button id="apri-parola" class="attrezzo"><svg aria-hidden="true"><use href="#i-parola"/></svg>Parola</button></div>
-    <button id="apri-installa" hidden><svg aria-hidden="true"><use href="#i-installa"/></svg><span>Metti Mazzetto nella home</span></button>
+    <div class="fondo">
+      <button id="condividi"><svg aria-hidden="true"><use href="#i-condividi"/></svg><span id="condividi-testo" aria-live="polite">Condividi</span></button>
+      <button id="apri-installa" hidden><svg aria-hidden="true"><use href="#i-installa"/></svg><span>Metti Mazzetto nella home</span></button>
+    </div>
   </div>
 </main>
 
@@ -519,17 +522,14 @@
   <header>
     <button id="chiudi-intesa" class="tasto-icona" aria-label="Torna a D'intesa" data-spiega="Interrompe il turno."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
     <span id="tempo-intesa" role="timer" aria-label="Secondi rimasti"></span>
-    <button id="annulla-stop" class="tasto-icona" aria-label="Annulla" data-spiega="Il tempo riparte con la stessa parola."><svg aria-hidden="true"><use href="#i-annulla"/></svg></button>
+    <button id="annulla-intesa" class="tasto-icona" aria-label="Annulla" data-spiega="Torna alla parola di prima."><svg aria-hidden="true"><use href="#i-annulla"/></svg></button>
   </header>
   <div id="tavolo-gioco-intesa">
-    <div id="carta-intesa" class="azzurra"><p id="stato-intesa" role="status"></p><p id="parola-intesa" aria-live="polite"></p></div>
-    <div id="intesa-corre" class="comandi">
-      <button id="passo" class="tasto grande"><span></span></button>
-      <button id="stop" class="tasto grande"><svg aria-hidden="true"><use href="#i-pausa"/></svg>Stop</button>
-    </div>
-    <div id="intesa-ferma" class="comandi" hidden>
-      <button id="sbagliata" class="tasto grande"><svg aria-hidden="true"><use href="#i-per"/></svg>Sbagliata</button>
-      <button id="giusta" class="tasto grande"><svg aria-hidden="true"><use href="#i-fatto"/></svg>Giusta</button>
+    <div id="carta-intesa" class="azzurra"><p id="stato-intesa">Una parola a testa</p><p id="parola-intesa" aria-live="polite"></p></div>
+    <div class="comandi">
+      <button id="passo" class="tasto grande"></button>
+      <button id="sbagliata-intesa" class="tasto grande" aria-label="Sbagliata" data-spiega="Non l'ha indovinata."><svg aria-hidden="true"><use href="#i-per"/></svg></button>
+      <button id="indovinata-intesa" class="tasto grande" aria-label="Indovinata" data-spiega="Conta una parola in più."><svg aria-hidden="true"><use href="#i-fatto"/></svg></button>
     </div>
   </div>
 </main>
@@ -546,14 +546,16 @@
     <h2>2. Una parola a testa</h2>
     <p>I due formano una domanda dicendo <b>una parola ciascuno</b>, a turno e senza mettersi d'accordo. Per <b>leone</b>: "Chi" "è" "il" "re" "della" "foresta?"</p>
     <p>Non vale dire la parola, un suo pezzo o la traduzione.</p>
-    <h2>3. Stop!</h2>
-    <p>Appena il terzo sa la risposta dice <b>stop</b>: toccate Stop e il tempo si ferma. Dopo la risposta toccate <b>Giusta</b> o <b>Sbagliata</b> e si riparte con una parola nuova.</p>
+    <h2>3. La risposta</h2>
+    <p>Il terzo risponde quando vuole. Se ha indovinato toccate il <b>baffo</b>, altrimenti la <b>X</b>: in ogni caso si va subito alla parola dopo.</p>
     <p>Troppo difficile? Avete <b>tre passo</b>.</p>
-    <h2>4. I punti</h2>
-    <p>Un punto per ogni parola giusta, <b>uno in meno</b> per ogni sbagliata. Poi tocca all'altra squadra.</p>
+    <h2>4. Chi vince</h2>
+    <p>Allo scadere il telefono suona e dice quante ne avete fatte indovinare. Poi tocca all'altra squadra: vince chi ne ha di più.</p>
     <h2>I pulsanti</h2>
     <ul class="legenda" role="list">
-      <li><svg aria-hidden="true"><use href="#i-annulla"/></svg><span><b>Annulla</b> Hai toccato Stop per sbaglio: il tempo riparte.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-fatto"/></svg><span><b>Indovinata</b> Conta una parola in più.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-per"/></svg><span><b>Sbagliata</b> Si va avanti senza contarla.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-annulla"/></svg><span><b>Annulla</b> Torna alla parola di prima, se hai toccato per sbaglio.</span></li>
       <li><svg aria-hidden="true"><use href="#i-piu"/></svg><span><b>Contatore</b> Segna i punti. Tieni premuto il numero per azzerarlo.</span></li>
       <li><svg aria-hidden="true"><use href="#i-colore"/></svg><span><b>Colore</b> Cambia lo sfondo, per riconoscere le squadre.</span></li>
     </ul>
@@ -658,6 +660,7 @@
 <script src="patata.js"></script>
 <script src="intesa.js"></script>
 <script src="installa.js"></script>
+<script src="condividi.js"></script>
 <script src="giochi.js"></script>
 </body>
 </html>

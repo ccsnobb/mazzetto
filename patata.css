@@ -14,9 +14,11 @@
 #esito-intesa b { display: block; font-size: 1.4em; }
 #tempo-intesa { margin: 0 auto 0 4px; min-width: 52px; padding: 2px 8px; border-radius: 12px 5px 12px 5px; text-align: center; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #tempo-intesa.finito { background: #FFD86B; color: #17231D; }
-#tavolo-gioco-intesa .comandi { margin-top: 14px; }
-#passo, #sbagliata { background: none; color: var(--testo); box-shadow: inset 0 0 0 3px var(--tasto); }
-#stop, #giusta { flex-grow: 1.3; }
+#tavolo-gioco-intesa .comandi { margin-top: 12px; }
+#tavolo-gioco-intesa .grande { min-height: 80px; }
+#sbagliata-intesa svg, #indovinata-intesa svg { width: 46px; height: 46px; margin: 0; }
+#indovinata-intesa { flex-grow: 1.3; }
+#passo, #sbagliata-intesa { background: none; color: var(--testo); box-shadow: inset 0 0 0 3px var(--tasto); }
 :root[data-sfondo] #carta-intesa { box-shadow: 0 0 0 4px #FFFFFF; }
 
 @media (orientation: landscape) and (max-height: 480px) {
@@ -25,4 +27,5 @@
   #esito-intesa { flex: 1; align-self: center; margin: 0 14px 0 0; }
   #dillo, #stato-intesa { margin-bottom: 4px; }
   #via-patata, #tavolo-gioco-intesa .comandi { margin-top: 8px; }
+  #tavolo-gioco-intesa .grande { min-height: 60px; }
 }

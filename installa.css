@@ -1,8 +1,9 @@
 /* Metti Mazzetto nella home: sotto ai giochi, senza la stampa dei loro bottoni */
-#apri-installa { justify-self: center; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 6px; text-align: left; font-size: min(1.0625rem, 28px); font-weight: 700; line-height: 1.2; }
-#apri-installa svg { margin-right: 10px; }
-#apri-installa span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-#apri-installa:active { opacity: .7; }
+.fondo { flex: none; display: flex; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.fondo button { margin: 0 6px; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 6px; text-align: left; font-size: min(1.0625rem, 28px); font-weight: 700; line-height: 1.2; }
+.fondo svg { margin-right: 8px; }
+.fondo span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.fondo button:active { opacity: .7; }
 
 #installa { background-color: var(--panno); color: #FFFFFF; cursor: pointer; }
 #installa .pagina { overscroll-behavior: auto; }
