@@ -1,0 +1,104 @@
+cibo cattivo | cibo buono
+freddo | caldo
+inutile | indispensabile
+regalo pessimo | regalo perfetto
+da bambini | da vecchi
+si fa da soli | si fa in compagnia
+noioso | divertente
+economico | costoso
+brutto da vedere | bello da vedere
+facile da fare | difficile da fare
+puzza | profuma
+silenzioso | rumoroso
+lento | veloce
+leggero | pesante
+piccolo | enorme
+morbido | duro
+innocuo | pericoloso
+non fa paura | fa molta paura
+antico | moderno
+fuori moda | di moda
+da casa | da vacanza
+sfortuna | fortuna
+fa piangere | fa ridere
+sottovalutato | sopravvalutato
+sconosciuto | famosissimo
+lavoro brutto | lavoro da sogno
+animale brutto | animale bello
+animale tranquillo | animale feroce
+pessimo animale domestico | ottimo animale domestico
+città brutta | città bellissima
+film noioso | film bellissimo
+canzone triste | canzone allegra
+canzone brutta | canzone bella
+sport noioso | sport emozionante
+sport facile | sport faticoso
+fa male alla salute | fa bene alla salute
+cibo leggero | cibo pesante
+cibo da tutti i giorni | cibo da festa
+si mangia con le mani | si mangia con le posate
+dolce | salato
+colazione | cena
+bevanda cattiva | bevanda buona
+pizza sbagliata | pizza perfetta
+gelato cattivo | gelato buono
+pulito | sporco
+ordinato | disordinato
+fragile | indistruttibile
+dura un attimo | dura per sempre
+raro | comune
+naturale | artificiale
+semplice | complicato
+rilassante | stressante
+educato | maleducato
+perdonabile | imperdonabile
+bugia piccola | bugia enorme
+colpa lieve | colpa grave
+per niente romantico | romanticissimo
+appuntamento orribile | appuntamento perfetto
+vestito comodo | vestito scomodo
+vestito elegante | vestito ridicolo
+da tenere segreto | da dire a tutti
+imbarazzante | motivo di vanto
+non mi manca | mi manca moltissimo
+si butta subito | si conserva per sempre
+invenzione inutile | invenzione geniale
+materia inutile | materia utile
+scuola noiosa | scuola divertente
+poco intelligente | geniale
+pigro | instancabile
+timido | sfacciato
+cattivo | buono
+antipatico | simpatico
+eroe scarso | eroe fortissimo
+superpotere inutile | superpotere utile
+personaggio odioso | personaggio adorabile
+si impara subito | ci vuole una vita
+serve ogni giorno | non serve mai
+da estate | da inverno
+da mattina | da notte
+odore leggero | odore fortissimo
+sta in tasca | non passa dalla porta
+vicino | lontanissimo
+asciutto | bagnato
+buio | luminoso
+liscio | ruvido
+normale | strano
+legale | illegale
+gesto gentile | gesto odioso
+scusa debole | scusa credibile
+sogno | incubo
+fa perdere tempo | fa risparmiare tempo
+da città | da campagna
+da mare | da montagna
+passatempo noioso | passatempo appassionante
+abitudine buona | abitudine pessima
+sorpresa brutta | sorpresa bella
+rimedio inutile | rimedio che funziona
+spesa inutile | spesa necessaria
+si dimentica subito | non si dimentica più
+non lo farei mai | lo farei subito
+tradizione da abolire | tradizione da salvare
+festa noiosa | festa memorabile
+viaggio scomodo | viaggio comodo
+ospite sgradito | ospite perfetto

@@ -1,0 +1,36 @@
+/* Da uno a dieci */
+#tavolo-dieci { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 6px 16px 10px; width: 100%; max-width: 640px; margin: 0 auto; }
+#tavolo-dieci .fiore { width: 460px; height: 460px; }
+
+/* Scelgo io: due carte grandi, l'1 sopra e il 10 sotto; il numero compare in mezzo */
+#estremi { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 4px 12px 0; width: 100%; max-width: 760px; margin: 0 auto; }
+.estremo { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 34px 10px 34px 10px; }
+.estremo p { margin: 0; padding: 0 14px; text-align: center; font-weight: 700; line-height: 1.12; }
+.estremo b { position: absolute; left: 18px; top: 8px; font-size: 26px; line-height: 1.2; }
+.estremo.rossa b { left: auto; right: 18px; top: auto; bottom: 8px; }
+#posto-numero { flex: none; height: 104px; display: flex; align-items: center; justify-content: center; }
+#numero-segreto { font-size: 96px; font-weight: 700; line-height: 1; }
+#scelgo .barra { width: 100%; max-width: 760px; margin: 0 auto; }
+#occhio-dieci { height: 76px; touch-action: none; }
+#occhio-dieci svg { width: 52px; height: 52px; }
+
+/* Indovino io: numero grande sopra, barra lontana dai bordi per non chiamare "indietro" */
+#tavolo-indovina { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 0 28px 36px; width: 100%; max-width: 760px; margin: 0 auto; }
+#mio-numero { flex: 1; min-height: 0; display: flex; align-items: center; margin: 0; font-size: min(60vw, 42vh, 300px); font-weight: 700; line-height: 1; }
+#invito-dieci { flex: none; min-height: 1.4em; margin: 0 0 14px; text-align: center; font-size: min(1.25rem, 30px); font-weight: 700; }
+#barra-dieci { flex: none; width: 100%; height: 104px; display: flex; overflow: hidden; border-radius: 30px 10px 30px 10px; touch-action: none; cursor: pointer; color: #17231D; box-shadow: 0 0 0 3px #17231D; background: linear-gradient(90deg, #A6D4EC, #F8D873 50%, #EE8F87); }
+:root[data-tema="scuro"] #barra-dieci { box-shadow: 0 0 0 3px #FFFFFF; }
+#barra-dieci span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; pointer-events: none; }
+#barra-dieci .qui { background: #17231D; color: #FFFFFF; }
+
+@media (orientation: landscape) and (max-height: 480px) {
+  #tavolo-dieci { flex-direction: row; align-items: stretch; max-width: none; }
+  #estremi { flex-direction: row; max-width: none; }
+  #posto-numero { width: 120px; height: auto; }
+  #scelgo header { padding: 2px 10px; }
+  #scelgo .barra { padding: 8px 12px; }
+  #occhio-dieci { height: 60px; }
+  #tavolo-indovina { padding-bottom: 20px; }
+  #barra-dieci { height: 84px; }
+  #invito-dieci { margin-bottom: 6px; }
+}

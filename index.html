@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="scarabocchi.css">
 <link rel="stylesheet" href="imbucato.css">
 <link rel="stylesheet" href="vietate.css">
+<link rel="stylesheet" href="dieci.css">
+<link rel="stylesheet" href="conta.css">
 <link rel="stylesheet" href="installa.css">
 <script src="comune.js"></script>
 </head>
@@ -54,6 +56,9 @@
   <symbol id="i-fatto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500,12.500L10,18L20,6.500"/></g></symbol>
   <symbol id="i-vietato" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20,11.500C20,15.600 16.400,18.500 12,18.500C11,18.500 10,18.400 9.100,18.100L4.500,20.500L5.600,16.200C4.600,14.900 4,13.300 4,11.500C4,7.400 7.600,4.500 12,4.500C16.400,4.500 20,7.400 20,11.500Z"/><path d="M9.700,9.200L14.300,13.800M14.300,9.200L9.700,13.800"/></g></symbol>
   <symbol id="i-avanti" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4,12H19.500M13,5L20,12L13,19"/></g></symbol>
+  <symbol id="i-colore" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12,3A9,9 0 0 0 12,21C13.700,21 14.200,19.800 13.700,18.600C13,16.900 14,15.500 15.800,15.500H17.500A3.500,3.500 0 0 0 21,12C21,7 17,3 12,3Z"/><path d="M7.500,11.500V11.600M10,7.500V7.600M14.500,7.500V7.600" stroke-width="3"/></g></symbol>
+  <symbol id="i-bersaglio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3,17H21M3,14V20M21,14V20M9,15.500V18.500M15,15.500V18.500"/><path d="M12,12.500L8.800,8.500V4H15.200V8.500Z"/></g></symbol>
+  <symbol id="i-piu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12,5V19M5,12H19"/></g></symbol>
   <symbol id="i-scrivi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4,20L5,15.500L16,4.500A2.300,2.300 0 0 1 19.500,8L8.500,19Z"/><path d="M13.500,7L17,10.500"/></g></symbol>
   <symbol id="i-regole" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.300,9.300A2.800,2.800 0 1 1 12,12.600V13.700M12,16.900V17"/></g></symbol>
   <symbol id="i-uguale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5,9H19M5,15H19" stroke-width="3.200"/></g></symbol>
@@ -76,6 +81,7 @@
       <button id="apri-scarabocchi" class="gioco"><b>Scarabocchi</b> Disegna e fai indovinare</button>
       <button id="apri-imbucato" class="gioco"><b>L'imbucato</b> Uno non sa la parola</button>
       <button id="apri-nondirlo" class="gioco"><b>Non dirlo</b> Occhio alle parole vietate</button>
+      <button id="apri-dieci" class="gioco"><b>Da uno a dieci</b> Trovate il numero segreto</button>
       <button id="apri-installa" hidden><svg aria-hidden="true"><use href="#i-installa"/></svg><span>Metti Mazzetto nella home</span></button>
       <noscript>Per giocare serve JavaScript.</noscript>
     </div>
@@ -160,17 +166,17 @@
   </div>
 </main>
 
-<main id="scarabocchi" class="schermo" hidden>
+<main id="scarabocchi" class="schermo con-sfondo" hidden>
   <header>
     <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi" data-spiega="Torna alla prima schermata."><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
     <h1 class="titolo" tabindex="-1">Scarabocchi</h1>
     <button id="regole-apri-scarabocchi" class="tasto-icona a-destra" aria-label="Come si gioca" data-spiega="Le regole di Scarabocchi."><svg aria-hidden="true"><use href="#i-regole"/></svg></button>
   </header>
   <div id="tavolo-scarabocchi"><button id="disegno-io" class="ruolo rossa"><svg class="fiore" aria-hidden="true"><use href="#p-rossa"/></svg><svg aria-hidden="true"><use href="#i-scrivi"/></svg><span>Disegno io</span></button></div>
-  <div class="barra"></div>
+  <div class="barra"><div class="conta" data-gioco="scarabocchi"></div></div>
 </main>
 
-<main id="scheda" class="schermo" hidden>
+<main id="scheda" class="schermo con-sfondo" hidden>
   <header>
     <button id="chiudi-scheda" class="tasto-icona" aria-label="Torna a Scarabocchi" data-spiega="Lascia questa carta."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
     <h1 class="titolo" tabindex="-1">Scegli una parola</h1>
@@ -179,7 +185,7 @@
   <label class="interruttore"><input id="mostra-categoria" type="checkbox" checked>Mostra la categoria</label>
 </main>
 
-<main id="disegno" class="schermo" hidden>
+<main id="disegno" class="schermo con-sfondo" hidden>
   <h1 class="solo-voce" tabindex="-1">Disegna</h1>
   <header>
     <button id="chiudi-disegno" class="tasto-icona" aria-label="Torna a Scarabocchi" data-spiega="Chiudi il disegno."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
@@ -214,6 +220,8 @@
       <li><svg aria-hidden="true"><use href="#i-annulla"/></svg><span><b>Annulla</b> Toglie l'ultimo tratto.</span></li>
       <li><svg aria-hidden="true"><use href="#i-cestino"/></svg><span><b>Foglio pulito</b> Cancella tutto. Con Annulla il disegno torna.</span></li>
       <li><svg aria-hidden="true"><use href="#i-occhio"/></svg><span><b>Rivedi la parola</b> Tieni premuto: si vede finché non lasci.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-piu"/></svg><span><b>Contatore</b> Segna i punti. Tieni premuto il numero per azzerarlo.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-colore"/></svg><span><b>Colore</b> Cambia lo sfondo, per riconoscere le squadre.</span></li>
     </ul>
   </div>
 </main>
@@ -272,7 +280,7 @@
   </div>
 </main>
 
-<main id="nondirlo" class="schermo" hidden>
+<main id="nondirlo" class="schermo con-sfondo" hidden>
   <header>
     <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi" data-spiega="Torna alla prima schermata."><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
     <h1 class="titolo" tabindex="-1">Non dirlo</h1>
@@ -282,10 +290,10 @@
     <p id="esito-vietate" role="status"></p>
     <button id="tocca-a-me" class="ruolo rossa"><svg class="fiore" aria-hidden="true"><use href="#p-rossa"/></svg><svg aria-hidden="true"><use href="#i-vietato"/></svg><span>Tocca a me</span></button>
   </div>
-  <div class="barra"></div>
+  <div class="barra"><div class="conta" data-gioco="nondirlo"></div></div>
 </main>
 
-<main id="vietate" class="schermo" hidden>
+<main id="vietate" class="schermo con-sfondo" hidden>
   <h1 class="solo-voce" tabindex="-1">Fai indovinare</h1>
   <header>
     <button id="chiudi-vietate" class="tasto-icona" aria-label="Torna a Non dirlo" data-spiega="Interrompe il turno."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
@@ -317,9 +325,78 @@
     <h2>3. Avanti un'altra</h2>
     <p>La squadra ha indovinato? Tocca <b>Indovinata</b>. Hai detto una parola vietata, o è troppo difficile? Tocca <b>Passa</b>.</p>
     <h2>4. I punti</h2>
-    <p>Allo scadere il telefono suona e dice quante ne avete fatte. Un punto a voi per ogni <b>indovinata</b>, uno agli avversari per ogni <b>passata</b>. Poi tocca a loro.</p>
+    <p>Allo scadere il telefono suona e dice quante ne avete fatte. Un punto a voi per ogni <b>indovinata</b>, uno agli avversari per ogni <b>passata</b>. Segnateli con il <b>contatore</b> in basso, poi tocca a loro.</p>
     <h2>I pulsanti</h2>
-    <ul class="legenda" role="list"><li><svg aria-hidden="true"><use href="#i-annulla"/></svg><span><b>Annulla</b> Torna alla carta di prima, se hai toccato per sbaglio.</span></li></ul>
+    <ul class="legenda" role="list"><li><svg aria-hidden="true"><use href="#i-annulla"/></svg><span><b>Annulla</b> Torna alla carta di prima, se hai toccato per sbaglio.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-piu"/></svg><span><b>Contatore</b> Segna i punti. Tieni premuto il numero per azzerarlo.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-colore"/></svg><span><b>Colore</b> Cambia lo sfondo, per riconoscere le squadre.</span></li>
+    </ul>
+  </div>
+</main>
+
+<main id="dieci" class="schermo con-sfondo" hidden>
+  <header>
+    <button class="tasto-icona va-ai-giochi" aria-label="Tutti i giochi" data-spiega="Torna alla prima schermata."><svg aria-hidden="true"><use href="#i-giochi"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Da uno a dieci</h1>
+    <button id="regole-apri-dieci" class="tasto-icona a-destra" aria-label="Come si gioca" data-spiega="Le regole di Da uno a dieci."><svg aria-hidden="true"><use href="#i-regole"/></svg></button>
+  </header>
+  <div id="tavolo-dieci">
+    <button id="scelgo-io" class="ruolo gialla"><svg class="fiore" aria-hidden="true"><use href="#p-gialla"/></svg><svg aria-hidden="true"><use href="#i-occhio"/></svg><span>Scelgo io</span></button>
+    <button id="indovino-dieci" class="ruolo azzurra"><svg class="fiore" aria-hidden="true"><use href="#p-azzurra"/></svg><svg aria-hidden="true"><use href="#i-bersaglio"/></svg><span>Indovino io</span></button>
+  </div>
+  <div class="barra"><div class="conta" data-gioco="dieci"></div></div>
+</main>
+
+<main id="scelgo" class="schermo con-sfondo" hidden>
+  <header>
+    <button id="chiudi-scelgo" class="tasto-icona" aria-label="Torna a Da uno a dieci" data-spiega="Chiude questa carta."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Scelgo io</h1>
+    <button id="cambia-dieci" class="tasto-icona a-destra" aria-label="Cambia" data-spiega="Altri due estremi e un altro numero."><svg aria-hidden="true"><use href="#i-cambia"/></svg></button>
+  </header>
+  <div id="estremi">
+    <div class="estremo azzurra"><b>1</b><p id="estremo-uno"></p></div>
+    <div id="posto-numero"><div id="numero-segreto" hidden><span></span></div></div>
+    <div class="estremo rossa"><b>10</b><p id="estremo-dieci"></p></div>
+  </div>
+  <div class="barra"><button id="occhio-dieci" class="tasto" aria-label="Vedi il numero"><svg aria-hidden="true"><use href="#i-occhio"/></svg></button></div>
+</main>
+
+<main id="indovina" class="schermo con-sfondo" hidden>
+  <header>
+    <button id="chiudi-indovina" class="tasto-icona" aria-label="Torna a Da uno a dieci" data-spiega="Torna al gioco."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Indovino io</h1>
+  </header>
+  <div id="tavolo-indovina">
+    <p id="mio-numero" aria-hidden="true"></p>
+    <p id="invito-dieci"></p>
+    <div id="barra-dieci" role="slider" tabindex="0" aria-label="Il tuo numero" aria-valuemin="1" aria-valuemax="10"><span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span><span aria-hidden="true">4</span><span aria-hidden="true">5</span><span aria-hidden="true">6</span><span aria-hidden="true">7</span><span aria-hidden="true">8</span><span aria-hidden="true">9</span><span aria-hidden="true">10</span></div>
+  </div>
+</main>
+
+<main id="regole-dieci" class="schermo" hidden>
+  <header>
+    <button id="chiudi-regole-dieci" class="tasto-icona" aria-label="Torna a Da uno a dieci" data-spiega="Torna al gioco."><svg aria-hidden="true"><use href="#i-indietro"/></svg></button>
+    <h1 class="titolo" tabindex="-1">Come si gioca</h1>
+  </header>
+  <div class="pagina" tabindex="0">
+    <p class="scopo"><b>Uno conosce il numero segreto, gli altri lo cercano.</b> Ognuno usa il suo telefono.</p>
+    <h2>1. Scelgo io</h2>
+    <p>Uno tocca <b>Scelgo io</b>. Ci sono due estremi: per esempio 1 è <b>cibo cattivo</b> e 10 è <b>cibo buono</b>. Tenendo premuto l'occhio legge il numero, senza farlo vedere.</p>
+    <p>Poi toglie il dito, gira il telefono verso gli altri e dice <b>una cosa sola</b> che per lui vale quel numero. Con il 7: "la pizza surgelata".</p>
+    <p>Non vale dire numeri né le parole dei due estremi.</p>
+    <h2>2. Indovino io</h2>
+    <p>Gli altri toccano <b>Indovino io</b>, ne discutono e scorrono il dito sulla barra fino al numero che pensano.</p>
+    <h2>3. Il confronto</h2>
+    <p>Quando tutti hanno scelto, girate i telefoni. Chi conosce il numero tiene premuto l'occhio e lo mostra.</p>
+    <h2>4. I punti</h2>
+    <p><b>2 punti</b> se il numero è esatto, <b>1 punto</b> se è quello accanto. Poi sceglie un altro.</p>
+    <h2>I pulsanti</h2>
+    <ul class="legenda" role="list">
+      <li><svg aria-hidden="true"><use href="#i-occhio"/></svg><span><b>Vedi il numero</b> Tieni premuto: si vede finché non lasci.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-cambia"/></svg><span><b>Cambia</b> Altri due estremi e un altro numero.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-piu"/></svg><span><b>Contatore</b> Segna i punti. Tieni premuto il numero per azzerarlo.</span></li>
+      <li><svg aria-hidden="true"><use href="#i-colore"/></svg><span><b>Colore</b> Cambia lo sfondo, per riconoscere le squadre.</span></li>
+    </ul>
   </div>
 </main>
 
@@ -415,6 +492,8 @@
 <script src="scarabocchi.js"></script>
 <script src="imbucato.js"></script>
 <script src="vietate.js"></script>
+<script src="dieci.js"></script>
+<script src="conta.js"></script>
 <script src="installa.js"></script>
 <script src="giochi.js"></script>
 </body>

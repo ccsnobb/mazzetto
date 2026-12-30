@@ -1,6 +1,5 @@
 /* Non dirlo */
 #tavolo-nondirlo { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 6px 16px 16px; width: 100%; max-width: 640px; margin: 0 auto; }
-#nondirlo .barra { padding: 0; }
 #tocca-a-me > svg:not(.fiore) { width: 84px; height: 84px; }
 #tocca-a-me .fiore { width: 620px; height: 620px; }
 #esito-vietate { flex: none; margin: 0 0 14px; text-align: center; font-size: min(1.375rem, 34px); line-height: 1.25; }

@@ -1,0 +1,21 @@
+/* Contatore e colore dello sfondo, nella barra in basso dei giochi con .conta */
+.conta { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.conta .tasto { flex: none; width: 68px; height: 60px; font-size: 40px; font-weight: 700; line-height: 1; }
+.conta .quanto { min-width: 84px; height: 60px; margin: 0 4px; padding: 0; text-align: center; font-size: 46px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; touch-action: none; }
+.conta .colore { margin-left: auto; }
+.conta .togli { margin-left: 0; }
+
+@media (max-width: 340px) { .conta .tasto { width: 58px; } .conta .quanto { min-width: 72px; } }
+
+/* Colori scelti per la squadra: solo nei giochi con il contatore, regole escluse. Il testo resta quello del tema. */
+:root[data-sfondo="azzurro"] .con-sfondo { --sfondo: #7FC4EA; }
+:root[data-sfondo="giallo"] .con-sfondo { --sfondo: #F7CB3E; }
+:root[data-sfondo="rosso"] .con-sfondo { --sfondo: #F2836F; }
+:root[data-sfondo="lilla"] .con-sfondo { --sfondo: #BBA1E0; }
+:root[data-tema="scuro"][data-sfondo="azzurro"] .con-sfondo { --sfondo: #0E3F66; }
+:root[data-tema="scuro"][data-sfondo="giallo"] .con-sfondo { --sfondo: #5C4600; }
+:root[data-tema="scuro"][data-sfondo="rosso"] .con-sfondo { --sfondo: #7A1F1A; }
+:root[data-tema="scuro"][data-sfondo="lilla"] .con-sfondo { --sfondo: #46307A; }
+/* Una carta dello stesso colore dello sfondo resta staccata. */
+:root[data-sfondo] .con-sfondo .ruolo, :root[data-sfondo] #carta-vietata, :root[data-sfondo] .estremo { box-shadow: 0 0 0 4px #FFFFFF; }
+:root[data-sfondo] .con-sfondo .finito { box-shadow: 0 0 0 3px #17231D; }

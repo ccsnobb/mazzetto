@@ -2,14 +2,14 @@
 // La home di Mazzetto: da qui si entra in ogni gioco.
 
 function vaiAiGiochi() {
-  const da = { indizi: 'apri-indizi', scarabocchi: 'apri-scarabocchi', imbucato: 'apri-imbucato', nondirlo: 'apri-nondirlo', installa: 'apri-installa' }[schermataAperta] || 'apri-collegamenti';
+  const da = { indizi: 'apri-indizi', scarabocchi: 'apri-scarabocchi', imbucato: 'apri-imbucato', nondirlo: 'apri-nondirlo', dieci: 'apri-dieci', installa: 'apri-installa' }[schermataAperta] || 'apri-collegamenti';
   mostra('giochi');
   el(da).focus({ preventScroll: true });
 }
 
 document.querySelectorAll('.va-ai-giochi').forEach(b => b.addEventListener('click', vaiAiGiochi));
 
-[['apri-collegamenti', apriCollegamenti], ['apri-indizi', tornaIndizi], ['apri-scarabocchi', apriScarabocchi], ['apri-imbucato', tornaImbucato], ['apri-nondirlo', apriNonDirlo]].forEach(([id, apre]) => {
+[['apri-collegamenti', apriCollegamenti], ['apri-indizi', tornaIndizi], ['apri-scarabocchi', apriScarabocchi], ['apri-imbucato', tornaImbucato], ['apri-nondirlo', apriNonDirlo], ['apri-dieci', apriDieci]].forEach(([id, apre]) => {
   el(id).addEventListener('click', () => {
     el('errore').textContent = '';
     caricaParole().then(apre, () => { el('errore').textContent = 'Non riesco a caricare le parole. Riprova.'; });
@@ -32,3 +32,4 @@ if (document.fonts) document.fonts.load('700 20px Atkinson').then(adattaTutto, (
 caricaParole().catch(() => {});
 caricaDisegni().catch(() => {});
 caricaVietate().catch(() => {});
+caricaEstremi().catch(() => {});

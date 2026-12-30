@@ -68,7 +68,7 @@ header { display: flex; align-items: center; padding: 6px 10px; }
 .banco { margin: auto; padding: 16px 24px 28px; width: 100%; max-width: 440px; }
 .insegna { text-align: center; }
 .insegna .titolo { font: italic 400 min(4rem, 17vw, 84px)/1.25 Molle, cursive; color: #FFD86B; text-shadow: 3px 3px 0 #7E1A29; transform: rotate(-5deg); }
-.ventaglio { width: max(84px, min(100%, 300px, 130vh - 740px)); height: auto; margin: 10px 0 4px; }
+.ventaglio { width: max(84px, min(100%, 300px, 130vh - 920px)); height: auto; margin: 10px 0 4px; }
 .scaffale { display: grid; grid-gap: 12px; }
 .gioco {
   width: 100%; min-height: 68px; padding: 5px 16px; text-align: center; font: 700 min(1.0625rem, 28px)/1.25 Zilla, serif;
@@ -144,7 +144,7 @@ header { display: flex; align-items: center; padding: 6px 10px; }
 .legenda b { display: block; }
 
 /* Schermi piccoli: tutti i giochi visibili senza scorrere */
-@media (orientation: portrait) and (max-height: 600px) {
+@media (orientation: portrait) and (max-height: 720px) {
   .banco { padding: 4px 24px 12px; }
   .insegna { display: flex; align-items: center; justify-content: space-between; }
   .insegna .titolo { font-size: min(3rem, 13.5vw, 56px); }
